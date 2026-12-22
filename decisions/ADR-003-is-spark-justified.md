@@ -134,9 +134,9 @@ can be reversed without redoing the schema or the scoreboard.
   enough, which on these numbers is somewhere above about 2,500 events/s (the highest rate
   the poller held), about 100 times today. That is an inference: I did not test a second
   process or a cluster, so I cannot show that Spark scales past it.
-- **A swap to a queue:** not tested (the stretch goal is not done). For Spark the source
-  would change and the checkpoint would hold the position; for the poller the reader would
-  be rewritten and the position moved to the queue's consumer-group offsets.
+- **A swap to a queue:** tested for the Spark job only (ADR-007): the source changes in 18 lines
+  and the checkpoint keeps the position. The poller was not run against a queue; its reader
+  would be rewritten and the position moved to the queue's consumer-group offsets.
 
 ## Caveats on the comparison
 
