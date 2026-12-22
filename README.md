@@ -64,9 +64,9 @@ Stop the job with `docker compose exec spark pkill -f stream_events.py`. **Do no
 ## Tests
 
 ```
-python -m unittest discover -s tests -v                                              # 45 pass here (poller rules 20, alert 20, view 5); the two Spark modules are skipped; the 5 view tests need the database container
+python -m unittest discover -s tests -v                                              # 46 pass here (poller rules 20, alert 20, view 6); the two Spark modules are skipped; the 6 view tests need the database container
 docker compose exec spark spark-submit /opt/kloudkart/tests/test_shopper_parse.py   # 11 parser tests, inside the container
-docker compose exec spark spark-submit /opt/kloudkart/tests/test_stream_events.py   # 9 write-path tests, inside the container
+docker compose exec spark spark-submit /opt/kloudkart/tests/test_stream_events.py   # 11 write-path tests, inside the container
 python scripts/check_deliverables.py                                                 # every deliverable exists, is complete and clean
 ```
 
@@ -83,7 +83,7 @@ cohort `cohort_1`, 20-minute feed) in `evidence/production/clean_run/`:
 | Reconciliation, before and after replaying 200 files | all checks pass both times; raw, quarantine and scoreboard fingerprints identical |
 | Late events | 128 rows kept in their own minute (worst about 30 hours); none set aside as `too_late` |
 | Freshness alert on a brand-new stack | no email |
-| Tests | 45 host tests pass (the two Spark modules are skipped there); 11 Spark parser tests and 9 write-path tests pass |
+| Tests | 46 host tests pass (the two Spark modules are skipped there); 11 Spark parser tests and 11 write-path tests pass |
 
 **Which run each number comes from.** `data_findings.md` and `client_memo.md` use the first
 production run (399 files, 31,538 rows, run `a8e83bccdc38`, 2026-12-21; records in
@@ -127,7 +127,7 @@ tell the person watching that carts are filling and purchases are not, which is 
 last month's flash sale on phone accessories. The view `v_conversion_live` compares the latest 15
 minutes with the 15 before, per category, and marks a category `FALLING` when it had at least 30 cart
 adds in both windows and purchases per 100 carts dropped by 30% or more. It is shown on the real feed
-(all quiet, as expected) and on synthetic data with a known surge (5 tests,
+(all quiet, as expected) and on synthetic data with a known surge (6 tests,
 `evidence/production/improvement_demo.txt`). The two thresholds are starting points, not tuned values.
 
 ## Ports the stack exposes
@@ -216,6 +216,7 @@ the machine; they use no other network address.
 │   ├── 002_refresh_scoreboard.sql
 │   └── 003_live_conversion.sql
 ├── tests/
+│   ├── support.py
 │   ├── test_baseline_poller.py
 │   ├── test_conversion_view.py
 │   ├── test_freshness_alert.py

@@ -26,7 +26,7 @@ It is shown on real data and on test data (`evidence/production/improvement_demo
 
 - **On the real feed** all four categories read `quiet`, with 19 to 22 purchases per 100 carts.
   This is expected: the generator's feed has no cart surge in it.
-- **On test data with a known surge** (`tests/test_conversion_view.py`, 5 tests pass) a category
+- **On test data with a known surge** (`tests/test_conversion_view.py`, 6 tests pass) a category
   whose ratio fell from 40 to 16.7 per 100 carts is flagged `FALLING`; a steady category, a
   20% dip, and a category with only 10 carts are not.
 
