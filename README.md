@@ -256,6 +256,30 @@ console log beside it shows the command's output.
 | `evidence/scratch/rehearsal_drill1.txt`, `rehearsal_drill2.txt` | my own rehearsals of the two drills, labelled as such (not instructor drills) | commands inside the files (2026-12-21 22:07 to 22:16) |
 | `evidence/scratch/profile_dev_*.json`, `truth_dev_*.json`, `load_smoke*/`, `volume_*smoke/`, `load_test_as_run_spark.py` | development profiles, smoke tests, and the as-run copy of the load script | various (2026-12-21 to 22) |
 
+## Order of work
+
+Commits, oldest first (`git log --reverse --oneline`). The pipeline code and its tests come before the
+documents that describe them, and the evidence comes last.
+
+1. `42797ca` build: add compose stack, Spark image, env template and gitignore
+2. `066f7c0` chore: add the web team's event generator unchanged
+3. `a904fc4` feat: add tables, scoreboard refresh and the cleaning rules
+4. `3b12e0c` feat: add streaming job that writes each batch in one transaction
+5. `6bb6a03` feat: add freshness alert with one email per incident and heartbeat
+6. `1bb99e6` feat: add plain-python poller used as the load-test baseline
+7. `394d3d4` test: add Spark parser parity tests and job write-path tests
+8. `1e15193` feat: add status and reconcile scripts, scoreboard rebuild
+9. `928dfd5` feat: add live conversion watch (improvement beyond the brief)
+10. `0b2f8ae` feat: add load-test, from-scratch, profiling and check scripts
+11. `fbaf3c7` docs: add data findings ranked by danger to revenue
+12. `c6223dd` docs: add ADRs on the write path, duplicate safety and late data
+13. `8686977` docs: add latency report and ADRs on alert, Spark and storage
+14. `d03574a` docs: add ADR-007 on swapping the folder for a queue
+15. `7fd65e0` docs: add runbook, drill rehearsal post-mortem and client memo
+16. `28972e8` docs: add README with results, decisions and evidence index
+17. `c592182` docs: add evidence from the production runs
+18. `20483f3` docs: add drill rehearsal and scratch-run evidence
+
 ## What is not done, and what is not proven
 
 - **The two instructor drills have not happened.** Drill 1 was rehearsed by the author on the real
