@@ -1,0 +1,14 @@
+cohort   : cohort_1
+landing  : <project folder>\checkpoints\ld\2\l
+duration : 3 min, paced to ~80 events/s
+Ctrl-C to stop.
+
+  50 batches, 3992 rows, 80 events/s so far
+  100 batches, 7896 rows, 80 events/s so far
+  150 batches, 11858 rows, 80 events/s so far
+
+achieved 80 events/s against a target of 80, over 180.6s. Well short of the target means the generator itself is the bottleneck.
+
+186 file(s), 14448 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+truth manifest -> evidence\production\load\truth_2.json

@@ -1,0 +1,32 @@
+{
+  "step": 3,
+  "asked_events_per_s": 160.0,
+  "achieved_events_per_s": 160.0,
+  "minutes": 3.0,
+  "files_written": 365,
+  "rows_written": 28817,
+  "all_batches": {
+    "batches": 34,
+    "p50_s": 10.0,
+    "p95_s": 14.0,
+    "worst_s": 19.1,
+    "batches_over_30s": 0
+  },
+  "steady_after_45s": {
+    "batches": 27,
+    "p50_s": 10.2,
+    "p95_s": 11.8,
+    "worst_s": 12.0,
+    "batches_over_30s": 0
+  },
+  "backlog_drained": true,
+  "seconds_to_drain_after_generator_stops": 13.6,
+  "spark_cpu_pct_peak_mean": [
+    200.0,
+    91.0
+  ],
+  "spark_mem_mib_peak": 1211.0,
+  "reconcile_pass": true,
+  "reconcile_failed_lines": [],
+  "spark_limit": "2 CPUs / 4 GiB (docker compose, SPARK_CPUS=2 SPARK_MEM_LIMIT=4g)"
+}

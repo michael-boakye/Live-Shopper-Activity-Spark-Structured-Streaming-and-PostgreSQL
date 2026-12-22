@@ -1,0 +1,65 @@
+{
+  "tag": "vol1",
+  "phases": "0:20,320:5,640:3",
+  "files_written": 3032,
+  "rows_written": 243012,
+  "drained": true,
+  "seconds_to_drain": 6.9,
+  "steady": {
+    "batches": 329,
+    "p50_s": 5.8,
+    "p95_s": 7.6,
+    "worst_s": 10.0,
+    "over_30s": 0
+  },
+  "by_files_in_folder": [
+    {
+      "files_already_landed": "1-100",
+      "batches": 51,
+      "mean_s": 5.6,
+      "p95_s": 6.8,
+      "worst_s": 7.0
+    },
+    {
+      "files_already_landed": "101-200",
+      "batches": 60,
+      "mean_s": 5.1,
+      "p95_s": 6.4,
+      "worst_s": 6.7
+    },
+    {
+      "files_already_landed": "201-400",
+      "batches": 121,
+      "mean_s": 5.0,
+      "p95_s": 6.3,
+      "worst_s": 6.9
+    },
+    {
+      "files_already_landed": "401-800",
+      "batches": 19,
+      "mean_s": 6.7,
+      "p95_s": 7.0,
+      "worst_s": 7.1
+    },
+    {
+      "files_already_landed": "801-1600",
+      "batches": 41,
+      "mean_s": 6.8,
+      "p95_s": 7.4,
+      "worst_s": 10.0
+    },
+    {
+      "files_already_landed": "1601-3200",
+      "batches": 37,
+      "mean_s": 7.5,
+      "p95_s": 8.1,
+      "worst_s": 8.2
+    }
+  ],
+  "spark_limit": "2 CPUs / 4 GiB (docker run --cpus 2 --memory 4g), landing and checkpoint on named volumes",
+  "volumes": [
+    "kk_vol1_landing",
+    "kk_vol1_ckpt"
+  ],
+  "database": "kloudkart_vol1"
+}

@@ -1,0 +1,20 @@
+IMPROVEMENT: live cart-to-purchase watch (sql/003_live_conversion.sql). 2026-12-22T02:04:59Z
+
+== 1. On the real production feed (run 1, 31,129 events): nothing should fire, there is no cart surge in this feed
+
+== 02:04:59  last 15 minutes against the 15 before ==
+category  views  carts  buys  per_100_carts  before  watch
+Appliances  4142  645  132  20.5  27.7  quiet
+Fashion  4050  629  141  22.4  20.1  quiet
+Groceries  4199  652  126  19.3  19.7  quiet
+Phones and Accessories  5340  840  180  21.4  22.5  quiet
+(4 rows)
+
+== 2. SYNTHETIC test data with a known cart surge (tests/test_conversion_view.py): the collapsing category must be flagged, the others not
+test_a_small_dip_is_not_flagged (test_conversion_view.ConversionWatch.test_a_small_dip_is_not_flagged) ... ok
+test_a_steady_category_is_quiet (test_conversion_view.ConversionWatch.test_a_steady_category_is_quiet) ... ok
+test_the_collapsing_category_is_flagged (test_conversion_view.ConversionWatch.test_the_collapsing_category_is_flagged) ... ok
+test_the_ratio_is_purchases_per_100_carts (test_conversion_view.ConversionWatch.test_the_ratio_is_purchases_per_100_carts) ... ok
+test_too_few_carts_is_never_flagged (test_conversion_view.ConversionWatch.test_too_few_carts_is_never_flagged) ... ok
+Ran 5 tests in 2.468s
+OK

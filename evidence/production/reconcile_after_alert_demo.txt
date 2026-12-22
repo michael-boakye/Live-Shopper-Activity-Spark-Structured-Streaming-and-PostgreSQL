@@ -1,0 +1,8 @@
+PASS  every feed event_id is in raw or quarantine; none invented  [31205 ids in feed; missing from tables 0, not in feed 0]
+PASS  rows read >= rows in feed (re-reads of a replayed batch are fine)  [read 71210, feed 71210, re-read 0]
+PASS  read == inserted + ignored + quarantined (every batch)  [71210 = 31129 + 39902 + 179; bad batches 0]
+PASS  raw_events rows == sum inserted  [31129 vs 31129]
+PASS  quarantine rows == sum quarantined  [179 vs 179]
+PASS  scoreboard events == raw_events rows  [31129 vs 31129]
+PASS  scoreboard revenue == raw purchase revenue  [1896651.70 vs 1896651.70]
+batches=208 files_in_ledger=897

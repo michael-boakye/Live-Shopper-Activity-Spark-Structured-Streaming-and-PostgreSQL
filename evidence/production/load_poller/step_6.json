@@ -1,0 +1,35 @@
+{
+  "engine": "poller",
+  "landing_mode": "bind",
+  "poll_seconds": "5",
+  "step": 6,
+  "asked_events_per_s": 1280.0,
+  "achieved_events_per_s": 1280.0,
+  "minutes": 3.0,
+  "files_written": 2849,
+  "rows_written": 230459,
+  "all_batches": {
+    "batches": 37,
+    "p50_s": 7.8,
+    "p95_s": 8.7,
+    "worst_s": 8.8,
+    "batches_over_30s": 0
+  },
+  "steady_after_45s": {
+    "batches": 29,
+    "p50_s": 7.8,
+    "p95_s": 8.3,
+    "worst_s": 8.7,
+    "batches_over_30s": 0
+  },
+  "backlog_drained": true,
+  "seconds_to_drain_after_generator_stops": 6.9,
+  "spark_cpu_pct_peak_mean": [
+    92.0,
+    14.0
+  ],
+  "spark_mem_mib_peak": 360.0,
+  "reconcile_pass": true,
+  "reconcile_failed_lines": [],
+  "spark_limit": "2 CPUs / 4 GiB (docker compose, SPARK_CPUS=2 SPARK_MEM_LIMIT=4g)"
+}

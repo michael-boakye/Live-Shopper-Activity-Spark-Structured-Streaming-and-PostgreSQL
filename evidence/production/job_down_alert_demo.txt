@@ -1,0 +1,17 @@
+SELF-RUN REHEARSAL by the author (not an instructor drill): the alert for 'the job is not running'.
+Setup: job running on the final code, NO files landing (the case the older alert could not see).
+08:19:46 mail catcher before: 0 []
+08:20:07 heartbeat age before the kill (s): 3
+08:20:08 KILL -9 the job (python and JVM)
+08:20:09 job processes left: 1 (this is the pgrep command matching itself; status.py below shows NOT RUNNING)
+08:20:42 mail catcher after the kill: 1 ['[KloudKart] ALERT STALE: shopper data is 36s behind (promise: 30s)']
+08:20:42 status.py says:
+job         : NOT RUNNING
+checkpoint  : planned batch 24, finished batch 24  -> nothing pending
+freshness   : newest file events_000061_20261222T075528.csv landed 1515s ago; last commit 1511s ago; 60 files in folder
+08:21:44 60 s later (still down): 1 ['[KloudKart] ALERT STALE: shopper data is 36s behind (promise: 30s)']
+08:21:44 RESTART the job
+08:22:12 mail catcher after recovery: 2 ['[KloudKart] RESOLVED: shopper data is fresh again (incident lasted 90s)', '[KloudKart] ALERT STALE: shopper data is 36s behind (promise: 30s)']
+08:22:12 final: 2 ['[KloudKart] RESOLVED: shopper data is fresh again (incident lasted 90s)', '[KloudKart] ALERT STALE: shopper data is 36s behind (promise: 30s)']
+2026-12-22 08:20:41 UTC freshness_alert FIRE: lag=36s the job has not been heard from for 36s (no heartbeat): it is probably not running
+2026-12-22 08:22:11 UTC freshness_alert CLEAR: lag=0s all landed files are in the database

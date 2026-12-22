@@ -1,0 +1,48 @@
+2026-12-22T02:19:25Z clean run starting
+02:19:25 1. docker compose down -v (deletes the database and both volumes)
+02:19:33 2. docker compose --profile alerts up -d --build
+02:19:52    limits: cpus=2000000000 mem=4294967296 (2000000000 = 2 CPUs, 4294967296 = 4 GiB)
+02:19:53    tables before the job starts: 0
+02:19:53 3. start the job (the runbook's command)
+02:20:12    tables after the job started: ingest_batches, quarantine_events, raw_events, scoreboard, v_batch_latency, v_conversion_live, v_event_id_collisions
+02:20:12 4. live feed: the generator inside the Spark container, cohort_1, 20 minutes
+02:40:15    feed written: 400 files, 31657 rows
+02:40:19    job caught up: 400 files in the ledger
+02:40:19 5. reconcile every row (feed copied out of the volume, against the generator's manifest)
+PASS  files in manifest == files in landing folder  [400 vs 400]
+PASS  rows in landing folder == rows in manifest  [31657 vs 31657]
+PASS  every feed event_id is in raw or quarantine; none invented  [31324 ids in feed; missing from tables 0, not in feed 0]
+PASS  rows read >= rows in feed (re-reads of a replayed batch are fine)  [read 31657, feed 31657, re-read 0]
+PASS  read == inserted + ignored + quarantined (every batch)  [31657 = 31247 + 230 + 180; bad batches 0]
+PASS  raw_events rows == sum inserted  [31247 vs 31247]
+PASS  quarantine rows == sum quarantined  [180 vs 180]
+PASS  scoreboard events == raw_events rows  [31247 vs 31247]
+PASS  scoreboard revenue == raw purchase revenue  [1898897.17 vs 1898897.17]
+batches=238 files_in_ledger=400
+latency per batch (oldest file in batch -> committed): n=238 p50=5.3s p95=6.8s worst=28.8s batches_over_30s=0
+
+02:40:26    landed-to-queryable (batches after the first 45 s): n=232 p50=5.3s p95=6.7s worst=7.5s over 30 s: 0
+02:40:26 6. late events and the late-data limit
+02:40:27    kept in their own minute: 128 rows more than 30 min late (worst 30 h); set aside as too_late: 0
+02:40:27    quarantined, by reason: bad_event_time: 89; short_row: 79; purchase_bad_quantity: 6; purchase_bad_price: 6
+02:40:27 7. replay an afternoon (the generator's --replay) and check nothing moved
+02:41:53    raw, quarantine and scoreboard fingerprints identical after the replay: True
+02:41:59 8. the alert stayed quiet on a healthy run
+02:41:59    messages in the mail catcher: 2 (0 expected: no false alarm)
+02:41:59 9. tests
+02:42:03    host tests: FAILED (errors=1)
+02:42:37    Spark parser tests: 
+02:42:37 10. final status
+job         : running (pid 68)
+checkpoint  : planned batch 254, finished batch 254  -> nothing pending
+freshness   : newest file events_000601_20261222T024148.csv landed 50s ago; last commit 47s ago; 600 files in folder
+recent batches (batch | files | rows read | inserted | ignored | quarantined | landed-to-queryable s):
+  254 | 8 | 625 | 0 | 625 | 0 | 6.2
+  253 | 13 | 1032 | 0 | 1032 | 0 | 6.6
+  252 | 12 | 1054 | 0 | 1054 | 0 | 6.3
+  251 | 13 | 884 | 0 | 884 | 0 | 6.7
+  250 | 12 | 923 | 0 | 923 | 0 | 6.4
+batches in ledger: 255
+VERDICT: HEALTHY
+
+02:42:39 RESULT: SOMETHING FAILED, see the lines above

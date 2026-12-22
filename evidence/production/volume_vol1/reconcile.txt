@@ -1,0 +1,9 @@
+PASS  every feed event_id is in raw or quarantine; none invented  [114097 ids in feed; missing from tables 0, not in feed 0]
+PASS  rows read >= rows in feed (re-reads of a replayed batch are fine)  [read 243012, feed 243012, re-read 0]
+PASS  read == inserted + ignored + quarantined (every batch)  [243012 = 239996 + 2060 + 956; bad batches 0]
+PASS  raw_events rows == sum inserted  [239996 vs 239996]
+PASS  quarantine rows == sum quarantined  [956 vs 956]
+PASS  scoreboard events == raw_events rows  [239996 vs 239996]
+PASS  scoreboard revenue == raw purchase revenue  [15168135.07 vs 15168135.07]
+batches=337 files_in_ledger=3032
+latency per batch (oldest file in batch -> committed): n=337 p50=5.8s p95=7.6s worst=15.0s batches_over_30s=0

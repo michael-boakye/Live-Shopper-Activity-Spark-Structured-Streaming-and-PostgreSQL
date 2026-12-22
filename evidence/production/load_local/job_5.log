@@ -1,0 +1,108 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+2026-12-21T23:31:14.275+00:00 run=29107b116e4d schema ready
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/21 23:31:14 INFO SparkContext: Running Spark version 4.1.3
+26/12/21 23:31:14 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/21 23:31:14 INFO SparkContext: Java version 17.0.19+10
+26/12/21 23:31:14 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/21 23:31:14 INFO ResourceUtils: ==============================================================
+26/12/21 23:31:14 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/21 23:31:14 INFO ResourceUtils: ==============================================================
+26/12/21 23:31:14 INFO SparkContext: Submitted application: kloudkart-shopper-stream
+26/12/21 23:31:14 INFO SecurityManager: Changing view acls to: spark
+26/12/21 23:31:14 INFO SecurityManager: Changing modify acls to: spark
+26/12/21 23:31:14 INFO SecurityManager: Changing view acls groups to: spark
+26/12/21 23:31:14 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/21 23:31:14 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/21 23:31:15 INFO Utils: Successfully started service 'sparkDriver' on port 33495.
+26/12/21 23:31:15 INFO SparkEnv: Registering MapOutputTracker
+26/12/21 23:31:15 INFO SparkEnv: Registering BlockManagerMaster
+26/12/21 23:31:15 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/21 23:31:15 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/21 23:31:15 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/21 23:31:15 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-fcdf58ea-ba8d-4d84-a4b1-51c4dffc78b2
+26/12/21 23:31:15 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/21 23:31:15 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/21 23:31:15 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/21 23:31:15 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/21 23:31:15 INFO ResourceProfile: Limiting resource is cpu
+26/12/21 23:31:15 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/21 23:31:15 INFO SecurityManager: Changing view acls to: spark
+26/12/21 23:31:15 INFO SecurityManager: Changing modify acls to: spark
+26/12/21 23:31:15 INFO SecurityManager: Changing view acls groups to: spark
+26/12/21 23:31:15 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/21 23:31:15 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/21 23:31:16 INFO Executor: Starting executor ID driver on host 75efb7473cdf
+26/12/21 23:31:16 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/21 23:31:16 INFO Executor: Java version 17.0.19+10
+26/12/21 23:31:16 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/21 23:31:16 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@48abf940 for default.
+26/12/21 23:31:16 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 33241.
+26/12/21 23:31:16 INFO NettyBlockTransferService: Server created on 75efb7473cdf:33241
+26/12/21 23:31:16 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/21 23:31:16 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 75efb7473cdf, 33241, None)
+26/12/21 23:31:16 INFO BlockManagerMasterEndpoint: Registering block manager 75efb7473cdf:33241 with 1048.8 MiB RAM, BlockManagerId(driver, 75efb7473cdf, 33241, None)
+26/12/21 23:31:16 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 75efb7473cdf, 33241, None)
+26/12/21 23:31:16 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 75efb7473cdf, 33241, None)
+26/12/21 23:31:24 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+2026-12-21T23:31:24.685+00:00 run=29107b116e4d stream started landing=/tmp/ldc/5/l checkpoint=/tmp/ldc/5/shopper_stream trigger=5 seconds
+26/12/21 23:31:38 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+2026-12-21T23:31:48.900+00:00 run=29107b116e4d batch=0 files=108 read=8532 inserted=8421 ignored=58 quarantined=53 minutes=43 took=13.25s committed
+26/12/21 23:31:49 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 19181 milliseconds
+2026-12-21T23:32:00.354+00:00 run=29107b116e4d batch=1 files=200 read=15886 inserted=15663 ignored=139 quarantined=84 minutes=50 took=7.04s committed
+26/12/21 23:32:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 11218 milliseconds
+2026-12-21T23:32:11.176+00:00 run=29107b116e4d batch=2 files=200 read=15996 inserted=15801 ignored=110 quarantined=85 minutes=52 took=6.89s committed
+26/12/21 23:32:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 10835 milliseconds
+2026-12-21T23:32:27.618+00:00 run=29107b116e4d batch=3 files=200 read=15908 inserted=15730 ignored=87 quarantined=91 minutes=50 took=11.71s committed
+26/12/21 23:32:27 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 16489 milliseconds
+2026-12-21T23:32:37.294+00:00 run=29107b116e4d batch=4 files=200 read=16344 inserted=16155 ignored=95 quarantined=94 minutes=47 took=6.43s committed
+26/12/21 23:32:37 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 9622 milliseconds
+2026-12-21T23:32:47.049+00:00 run=29107b116e4d batch=5 files=200 read=15960 inserted=15753 ignored=136 quarantined=71 minutes=61 took=6.60s committed
+26/12/21 23:32:47 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 9765 milliseconds
+2026-12-21T23:32:55.447+00:00 run=29107b116e4d batch=6 files=200 read=15969 inserted=15759 ignored=122 quarantined=88 minutes=51 took=5.39s committed
+26/12/21 23:32:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 8401 milliseconds
+2026-12-21T23:33:02.503+00:00 run=29107b116e4d batch=7 files=200 read=17120 inserted=16948 ignored=81 quarantined=91 minutes=52 took=4.49s committed
+26/12/21 23:33:02 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 7042 milliseconds
+2026-12-21T23:33:11.258+00:00 run=29107b116e4d batch=8 files=200 read=16188 inserted=16002 ignored=101 quarantined=85 minutes=52 took=6.23s committed
+26/12/21 23:33:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 8764 milliseconds
+2026-12-21T23:33:21.271+00:00 run=29107b116e4d batch=9 files=200 read=16563 inserted=16362 ignored=111 quarantined=90 minutes=48 took=6.82s committed
+26/12/21 23:33:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 10010 milliseconds
+2026-12-21T23:33:28.401+00:00 run=29107b116e4d batch=10 files=200 read=15603 inserted=15422 ignored=106 quarantined=75 minutes=51 took=4.25s committed
+26/12/21 23:33:28 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 7117 milliseconds
+2026-12-21T23:33:35.502+00:00 run=29107b116e4d batch=11 files=200 read=16477 inserted=16275 ignored=107 quarantined=95 minutes=51 took=4.31s committed
+26/12/21 23:33:35 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 7111 milliseconds
+2026-12-21T23:33:43.270+00:00 run=29107b116e4d batch=12 files=200 read=16331 inserted=16126 ignored=110 quarantined=95 minutes=49 took=4.26s committed
+26/12/21 23:33:43 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 7761 milliseconds
+2026-12-21T23:33:50.364+00:00 run=29107b116e4d batch=13 files=200 read=16152 inserted=15978 ignored=100 quarantined=74 minutes=49 took=3.96s committed
+26/12/21 23:33:50 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 7090 milliseconds
+2026-12-21T23:33:56.642+00:00 run=29107b116e4d batch=14 files=200 read=16101 inserted=15912 ignored=103 quarantined=86 minutes=47 took=3.81s committed
+26/12/21 23:33:56 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6277 milliseconds
+2026-12-21T23:34:05.011+00:00 run=29107b116e4d batch=15 files=200 read=16140 inserted=15959 ignored=97 quarantined=84 minutes=68 took=5.02s committed
+26/12/21 23:34:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 8381 milliseconds
+2026-12-21T23:34:11.515+00:00 run=29107b116e4d batch=16 files=200 read=15975 inserted=15773 ignored=112 quarantined=90 minutes=52 took=4.07s committed
+26/12/21 23:34:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6500 milliseconds
+2026-12-21T23:34:19.840+00:00 run=29107b116e4d batch=17 files=200 read=15992 inserted=15819 ignored=91 quarantined=82 minutes=51 took=5.78s committed
+26/12/21 23:34:19 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 8322 milliseconds
+2026-12-21T23:34:25.604+00:00 run=29107b116e4d batch=18 files=126 read=10323 inserted=10205 ignored=64 quarantined=54 minutes=47 took=3.61s committed
+26/12/21 23:34:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5756 milliseconds
+2026-12-21T23:34:32.677+00:00 run=29107b116e4d batch=19 files=200 read=15863 inserted=15663 ignored=108 quarantined=92 minutes=48 took=4.37s committed
+26/12/21 23:34:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 7077 milliseconds
+2026-12-21T23:34:39.163+00:00 run=29107b116e4d batch=20 files=200 read=16489 inserted=16294 ignored=104 quarantined=91 minutes=51 took=4.12s committed
+26/12/21 23:34:39 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6488 milliseconds
+2026-12-21T23:34:45.746+00:00 run=29107b116e4d batch=21 files=200 read=16902 inserted=16709 ignored=88 quarantined=105 minutes=50 took=4.29s committed
+26/12/21 23:34:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6581 milliseconds
+2026-12-21T23:34:54.155+00:00 run=29107b116e4d batch=22 files=200 read=15773 inserted=15579 ignored=109 quarantined=85 minutes=52 took=4.54s committed
+26/12/21 23:34:54 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 8407 milliseconds
+2026-12-21T23:35:00.876+00:00 run=29107b116e4d batch=23 files=200 read=16332 inserted=16116 ignored=114 quarantined=102 minutes=48 took=4.44s committed
+26/12/21 23:35:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6733 milliseconds
+2026-12-21T23:35:09.011+00:00 run=29107b116e4d batch=24 files=200 read=16271 inserted=16068 ignored=112 quarantined=91 minutes=47 took=4.77s committed
+26/12/21 23:35:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 8153 milliseconds
+2026-12-21T23:35:17.097+00:00 run=29107b116e4d batch=25 files=200 read=16093 inserted=15924 ignored=82 quarantined=87 minutes=54 took=4.57s committed
+26/12/21 23:35:17 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 8062 milliseconds
+2026-12-21T23:35:23.193+00:00 run=29107b116e4d batch=26 files=200 read=16353 inserted=16128 ignored=132 quarantined=93 minutes=54 took=3.89s committed
+26/12/21 23:35:23 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6096 milliseconds
+2026-12-21T23:35:30.103+00:00 run=29107b116e4d batch=27 files=200 read=15998 inserted=15829 ignored=78 quarantined=91 minutes=49 took=3.69s committed
+26/12/21 23:35:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6911 milliseconds
+2026-12-21T23:35:36.056+00:00 run=29107b116e4d batch=28 files=200 read=16381 inserted=16215 ignored=77 quarantined=89 minutes=51 took=4.01s committed
+26/12/21 23:35:36 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5938 milliseconds
+2026-12-21T23:35:39.366+00:00 run=29107b116e4d batch=29 files=62 read=4841 inserted=4786 ignored=24 quarantined=31 minutes=38 took=2.23s committed

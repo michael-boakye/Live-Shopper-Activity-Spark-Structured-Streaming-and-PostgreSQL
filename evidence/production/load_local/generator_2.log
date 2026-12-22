@@ -1,0 +1,25 @@
+cohort   : cohort_1
+landing  : /tmp/ldc/2/l
+duration : 3 min, paced to ~320 events/s
+Ctrl-C to stop.
+
+  50 batches, 3992 rows, 320 events/s so far
+  100 batches, 7896 rows, 320 events/s so far
+  150 batches, 11858 rows, 320 events/s so far
+  200 batches, 15639 rows, 320 events/s so far
+  250 batches, 19498 rows, 320 events/s so far
+  300 batches, 23766 rows, 320 events/s so far
+  350 batches, 27712 rows, 320 events/s so far
+  400 batches, 31657 rows, 320 events/s so far
+  450 batches, 35615 rows, 320 events/s so far
+  500 batches, 39710 rows, 320 events/s so far
+  550 batches, 44116 rows, 320 events/s so far
+  600 batches, 47910 rows, 320 events/s so far
+  650 batches, 51853 rows, 320 events/s so far
+  700 batches, 55725 rows, 320 events/s so far
+
+achieved 320 events/s against a target of 320, over 180.1s. Well short of the target means the generator itself is the bottleneck.
+
+725 file(s), 57633 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+truth manifest -> /tmp/ldc/2/truth.json

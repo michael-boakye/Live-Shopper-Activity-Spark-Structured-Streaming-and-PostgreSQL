@@ -1,0 +1,87 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+2026-12-21T23:20:14.491+00:00 run=56560f953028 schema ready
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/21 23:20:14 INFO SparkContext: Running Spark version 4.1.3
+26/12/21 23:20:14 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/21 23:20:14 INFO SparkContext: Java version 17.0.19+10
+26/12/21 23:20:15 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/21 23:20:15 INFO ResourceUtils: ==============================================================
+26/12/21 23:20:15 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/21 23:20:15 INFO ResourceUtils: ==============================================================
+26/12/21 23:20:15 INFO SparkContext: Submitted application: kloudkart-shopper-stream
+26/12/21 23:20:15 INFO SecurityManager: Changing view acls to: spark
+26/12/21 23:20:15 INFO SecurityManager: Changing modify acls to: spark
+26/12/21 23:20:15 INFO SecurityManager: Changing view acls groups to: spark
+26/12/21 23:20:15 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/21 23:20:15 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/21 23:20:15 INFO Utils: Successfully started service 'sparkDriver' on port 38887.
+26/12/21 23:20:15 INFO SparkEnv: Registering MapOutputTracker
+26/12/21 23:20:15 INFO SparkEnv: Registering BlockManagerMaster
+26/12/21 23:20:15 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/21 23:20:15 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/21 23:20:15 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/21 23:20:16 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-6884261c-ad28-4657-bef7-71982fdfde1f
+26/12/21 23:20:16 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/21 23:20:16 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/21 23:20:16 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/21 23:20:16 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/21 23:20:16 INFO ResourceProfile: Limiting resource is cpu
+26/12/21 23:20:16 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/21 23:20:16 INFO SecurityManager: Changing view acls to: spark
+26/12/21 23:20:16 INFO SecurityManager: Changing modify acls to: spark
+26/12/21 23:20:16 INFO SecurityManager: Changing view acls groups to: spark
+26/12/21 23:20:16 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/21 23:20:16 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/21 23:20:16 INFO Executor: Starting executor ID driver on host 75efb7473cdf
+26/12/21 23:20:16 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/21 23:20:16 INFO Executor: Java version 17.0.19+10
+26/12/21 23:20:16 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/21 23:20:16 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@5505525f for default.
+26/12/21 23:20:16 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 38433.
+26/12/21 23:20:16 INFO NettyBlockTransferService: Server created on 75efb7473cdf:38433
+26/12/21 23:20:16 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/21 23:20:16 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 75efb7473cdf, 38433, None)
+26/12/21 23:20:16 INFO BlockManagerMasterEndpoint: Registering block manager 75efb7473cdf:38433 with 1048.8 MiB RAM, BlockManagerId(driver, 75efb7473cdf, 38433, None)
+26/12/21 23:20:16 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 75efb7473cdf, 38433, None)
+26/12/21 23:20:16 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 75efb7473cdf, 38433, None)
+26/12/21 23:20:22 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+2026-12-21T23:20:22.825+00:00 run=56560f953028 stream started landing=/tmp/ldc/2/l checkpoint=/tmp/ldc/2/shopper_stream trigger=5 seconds
+26/12/21 23:20:34 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+2026-12-21T23:20:42.451+00:00 run=56560f953028 batch=0 files=17 read=1414 inserted=1401 ignored=6 quarantined=7 minutes=27 took=10.70s committed
+26/12/21 23:20:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 12787 milliseconds
+2026-12-21T23:20:48.964+00:00 run=56560f953028 batch=1 files=52 read=4125 inserted=4078 ignored=26 quarantined=21 minutes=37 took=4.02s committed
+26/12/21 23:20:49 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6227 milliseconds
+2026-12-21T23:20:52.224+00:00 run=56560f953028 batch=2 files=27 read=2000 inserted=1960 ignored=24 quarantined=16 minutes=25 took=2.91s committed
+2026-12-21T23:20:54.947+00:00 run=56560f953028 batch=3 files=13 read=1057 inserted=1043 ignored=5 quarantined=9 minutes=22 took=2.43s committed
+2026-12-21T23:20:57.321+00:00 run=56560f953028 batch=4 files=10 read=826 inserted=819 ignored=4 quarantined=3 minutes=23 took=2.17s committed
+2026-12-21T23:21:02.446+00:00 run=56560f953028 batch=5 files=20 read=1592 inserted=1574 ignored=9 quarantined=9 minutes=25 took=2.26s committed
+2026-12-21T23:21:07.813+00:00 run=56560f953028 batch=6 files=22 read=1674 inserted=1651 ignored=16 quarantined=7 minutes=26 took=2.64s committed
+2026-12-21T23:21:12.172+00:00 run=56560f953028 batch=7 files=22 read=1563 inserted=1532 ignored=22 quarantined=9 minutes=28 took=1.97s committed
+2026-12-21T23:21:17.202+00:00 run=56560f953028 batch=8 files=19 read=1578 inserted=1543 ignored=19 quarantined=16 minutes=31 took=2.04s committed
+2026-12-21T23:21:22.406+00:00 run=56560f953028 batch=9 files=21 read=1584 inserted=1565 ignored=15 quarantined=4 minutes=24 took=2.19s committed
+2026-12-21T23:21:26.990+00:00 run=56560f953028 batch=10 files=20 read=1644 inserted=1627 ignored=9 quarantined=8 minutes=27 took=1.83s committed
+2026-12-21T23:21:32.488+00:00 run=56560f953028 batch=11 files=21 read=1604 inserted=1583 ignored=14 quarantined=7 minutes=27 took=2.33s committed
+2026-12-21T23:21:37.239+00:00 run=56560f953028 batch=12 files=19 read=1595 inserted=1576 ignored=10 quarantined=9 minutes=29 took=2.10s committed
+2026-12-21T23:21:41.982+00:00 run=56560f953028 batch=13 files=18 read=1564 inserted=1542 ignored=14 quarantined=8 minutes=32 took=1.83s committed
+2026-12-21T23:21:46.889+00:00 run=56560f953028 batch=14 files=20 read=1668 inserted=1653 ignored=6 quarantined=9 minutes=24 took=1.74s committed
+2026-12-21T23:21:52.034+00:00 run=56560f953028 batch=15 files=20 read=1538 inserted=1520 ignored=9 quarantined=9 minutes=27 took=1.89s committed
+2026-12-21T23:21:57.136+00:00 run=56560f953028 batch=16 files=21 read=1612 inserted=1591 ignored=10 quarantined=11 minutes=24 took=1.98s committed
+2026-12-21T23:22:01.871+00:00 run=56560f953028 batch=17 files=20 read=1592 inserted=1574 ignored=4 quarantined=14 minutes=29 took=1.71s committed
+2026-12-21T23:22:06.948+00:00 run=56560f953028 batch=18 files=20 read=1654 inserted=1640 ignored=9 quarantined=5 minutes=28 took=1.77s committed
+2026-12-21T23:22:12.107+00:00 run=56560f953028 batch=19 files=21 read=1574 inserted=1541 ignored=23 quarantined=10 minutes=32 took=1.89s committed
+2026-12-21T23:22:17.301+00:00 run=56560f953028 batch=20 files=19 read=1563 inserted=1547 ignored=11 quarantined=5 minutes=31 took=2.14s committed
+2026-12-21T23:22:21.809+00:00 run=56560f953028 batch=21 files=19 read=1600 inserted=1582 ignored=12 quarantined=6 minutes=26 took=1.64s committed
+2026-12-21T23:22:26.831+00:00 run=56560f953028 batch=22 files=19 read=1608 inserted=1579 ignored=17 quarantined=12 minutes=30 took=1.68s committed
+2026-12-21T23:22:31.862+00:00 run=56560f953028 batch=23 files=22 read=1676 inserted=1656 ignored=13 quarantined=7 minutes=28 took=1.70s committed
+2026-12-21T23:22:36.574+00:00 run=56560f953028 batch=24 files=17 read=1586 inserted=1573 ignored=7 quarantined=6 minutes=24 took=1.41s committed
+2026-12-21T23:22:41.895+00:00 run=56560f953028 batch=25 files=18 read=1577 inserted=1561 ignored=7 quarantined=9 minutes=29 took=1.73s committed
+2026-12-21T23:22:46.650+00:00 run=56560f953028 batch=26 files=20 read=1608 inserted=1594 ignored=8 quarantined=6 minutes=25 took=1.51s committed
+2026-12-21T23:22:51.834+00:00 run=56560f953028 batch=27 files=22 read=1590 inserted=1573 ignored=7 quarantined=10 minutes=26 took=1.68s committed
+2026-12-21T23:22:56.645+00:00 run=56560f953028 batch=28 files=21 read=1644 inserted=1626 ignored=11 quarantined=7 minutes=24 took=1.49s committed
+2026-12-21T23:23:02.038+00:00 run=56560f953028 batch=29 files=20 read=1561 inserted=1542 ignored=5 quarantined=14 minutes=33 took=1.81s committed
+2026-12-21T23:23:06.761+00:00 run=56560f953028 batch=30 files=20 read=1571 inserted=1556 ignored=8 quarantined=7 minutes=28 took=1.62s committed
+2026-12-21T23:23:11.811+00:00 run=56560f953028 batch=31 files=19 read=1616 inserted=1595 ignored=11 quarantined=10 minutes=25 took=1.60s committed
+2026-12-21T23:23:17.122+00:00 run=56560f953028 batch=32 files=20 read=1581 inserted=1556 ignored=12 quarantined=13 minutes=30 took=1.96s committed
+2026-12-21T23:23:21.921+00:00 run=56560f953028 batch=33 files=23 read=1612 inserted=1600 ignored=6 quarantined=6 minutes=29 took=1.76s committed
+2026-12-21T23:23:26.792+00:00 run=56560f953028 batch=34 files=21 read=1651 inserted=1620 ignored=16 quarantined=15 minutes=27 took=1.62s committed
+2026-12-21T23:23:31.450+00:00 run=56560f953028 batch=35 files=2 read=131 inserted=128 ignored=3 quarantined=0 minutes=5 took=1.31s committed

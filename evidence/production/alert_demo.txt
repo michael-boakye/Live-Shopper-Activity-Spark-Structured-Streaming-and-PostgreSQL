@@ -1,0 +1,34 @@
+FRESHNESS ALERT DEMONSTRATION on the live pipeline (production job, landing_prod). Job paused with the runbook stop command; a replay (exact duplicates, so tables must not change) lands while it is down.
+fingerprints BEFORE:
+raw_events 31129 b7f0b0c2afe819106927b6c013afe762
+quarantine_events 179 973d877705d10d91d96fc604023cee10
+scoreboard 296 4dc579fcfa20896d2bd0ac76aab7200e
+22:29:48 T0  pausing the job:  docker compose exec spark pkill -f stream_events.py
+22:29:53 job         : NOT RUNNING
+22:29:54 T1  replay starts landing files (0.4 s apart)
+22:30:35 mailbox messages: 1   files landed so far: 698
+2026-12-21 22:30:34 UTC freshness_alert FIRE: lag=39s 99 landed file(s) not yet in the database; the oldest landed 39s ago
+2026-12-21T22:30:34 | [KloudKart] ALERT STALE: shopper data is 39s behind (promise: 30s)
+22:32:20 replay finished landing; files in folder: 897; job still paused
+22:32:21 messages in the mailbox after ~100 s of continuous breach: 1
+22:32:21 job         : NOT RUNNING
+22:32:21 freshness   : newest file events_000898_20261221T223156.csv landed 27s ago; last commit 1858s ago; 897 files in folder
+22:32:21 VERDICT: DOWN
+22:32:28 T3  restarting the job with the runbook start command
+22:34:40 caught up; recent batches:
+recent batches (batch | files | rows read | inserted | ignored | quarantined | landed-to-queryable s):
+  207 | 99 | 7772 | 0 | 7772 | 0 | 166.4
+  206 | 200 | 16001 | 0 | 16001 | 0 | 235.1
+  205 | 17 | 1308 | 0 | 1308 | 0 | 18.0
+  204 | 23 | 1826 | 0 | 1826 | 0 | 18.2
+  203 | 23 | 1740 | 0 | 1740 | 0 | 18.4
+batches in ledger: 208
+VERDICT: HEALTHY
+2026-12-21 22:30:34 UTC freshness_alert FIRE: lag=39s 99 landed file(s) not yet in the database; the oldest landed 39s ago
+2026-12-21 22:34:39 UTC freshness_alert CLEAR: lag=0s all landed files are in the database
+2026-12-21T22:30:34 | [KloudKart] ALERT STALE: shopper data is 39s behind (promise: 30s)
+2026-12-21T22:34:39 | [KloudKart] RESOLVED: shopper data is fresh again (incident lasted 245s)
+fingerprints AFTER (must equal BEFORE for raw_events, quarantine_events, scoreboard):
+raw_events 31129 b7f0b0c2afe819106927b6c013afe762
+quarantine_events 179 973d877705d10d91d96fc604023cee10
+scoreboard 296 4dc579fcfa20896d2bd0ac76aab7200e

@@ -1,0 +1,35 @@
+{
+  "engine": "spark",
+  "landing_mode": "local",
+  "poll_seconds": "5",
+  "step": 6,
+  "asked_events_per_s": 5120.0,
+  "achieved_events_per_s": 5120.0,
+  "minutes": 3.0,
+  "files_written": 11381,
+  "rows_written": 921601,
+  "all_batches": {
+    "batches": 58,
+    "p50_s": 154.8,
+    "p95_s": 236.7,
+    "worst_s": 244.6,
+    "batches_over_30s": 58
+  },
+  "steady_after_45s": {
+    "batches": 56,
+    "p50_s": 157.4,
+    "p95_s": 237.0,
+    "worst_s": 244.6,
+    "batches_over_30s": 56
+  },
+  "backlog_drained": true,
+  "seconds_to_drain_after_generator_stops": 244.4,
+  "spark_cpu_pct_peak_mean": [
+    201.0,
+    150.0
+  ],
+  "spark_mem_mib_peak": 2862.0,
+  "reconcile_pass": true,
+  "reconcile_failed_lines": [],
+  "spark_limit": "2 CPUs / 4 GiB (docker compose, SPARK_CPUS=2 SPARK_MEM_LIMIT=4g)"
+}

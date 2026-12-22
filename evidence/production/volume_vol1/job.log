@@ -1,0 +1,388 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+2026-12-22T01:07:05.216+00:00 run=7ccd989414b2 schema ready
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/22 01:07:05 INFO SparkContext: Running Spark version 4.1.3
+26/12/22 01:07:05 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/22 01:07:05 INFO SparkContext: Java version 17.0.19+10
+26/12/22 01:07:05 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/22 01:07:05 INFO ResourceUtils: ==============================================================
+26/12/22 01:07:05 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/22 01:07:05 INFO ResourceUtils: ==============================================================
+26/12/22 01:07:05 INFO SparkContext: Submitted application: kloudkart-shopper-stream
+26/12/22 01:07:05 INFO SecurityManager: Changing view acls to: spark
+26/12/22 01:07:05 INFO SecurityManager: Changing modify acls to: spark
+26/12/22 01:07:05 INFO SecurityManager: Changing view acls groups to: spark
+26/12/22 01:07:05 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/22 01:07:05 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/22 01:07:06 INFO Utils: Successfully started service 'sparkDriver' on port 36165.
+26/12/22 01:07:06 INFO SparkEnv: Registering MapOutputTracker
+26/12/22 01:07:06 INFO SparkEnv: Registering BlockManagerMaster
+26/12/22 01:07:06 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/22 01:07:06 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/22 01:07:06 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/22 01:07:06 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-cfee5b06-19ca-450d-86e0-b6832fab3504
+26/12/22 01:07:06 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/22 01:07:06 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/22 01:07:06 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/22 01:07:06 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/22 01:07:06 INFO ResourceProfile: Limiting resource is cpu
+26/12/22 01:07:06 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/22 01:07:06 INFO SecurityManager: Changing view acls to: spark
+26/12/22 01:07:06 INFO SecurityManager: Changing modify acls to: spark
+26/12/22 01:07:06 INFO SecurityManager: Changing view acls groups to: spark
+26/12/22 01:07:06 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/22 01:07:06 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/22 01:07:06 INFO Executor: Starting executor ID driver on host 353ef1d3805b
+26/12/22 01:07:06 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/22 01:07:06 INFO Executor: Java version 17.0.19+10
+26/12/22 01:07:06 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/22 01:07:06 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@5505525f for default.
+26/12/22 01:07:06 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36059.
+26/12/22 01:07:06 INFO NettyBlockTransferService: Server created on 353ef1d3805b:36059
+26/12/22 01:07:06 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/22 01:07:06 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 353ef1d3805b, 36059, None)
+26/12/22 01:07:06 INFO BlockManagerMasterEndpoint: Registering block manager 353ef1d3805b:36059 with 1048.8 MiB RAM, BlockManagerId(driver, 353ef1d3805b, 36059, None)
+26/12/22 01:07:06 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 353ef1d3805b, 36059, None)
+26/12/22 01:07:06 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 353ef1d3805b, 36059, None)
+26/12/22 01:07:12 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+2026-12-22T01:07:12.668+00:00 run=7ccd989414b2 stream started landing=/opt/kloudkart/landing checkpoint=/opt/kloudkart/checkpoints/shopper_stream trigger=5 seconds
+26/12/22 01:07:20 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+2026-12-22T01:07:27.529+00:00 run=7ccd989414b2 batch=0 files=1 read=106 inserted=106 ignored=0 quarantined=0 minutes=7 took=10.50s committed
+26/12/22 01:07:27 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 12961 milliseconds
+2026-12-22T01:07:31.085+00:00 run=7ccd989414b2 batch=1 files=4 read=308 inserted=306 ignored=2 quarantined=0 minutes=8 took=2.81s committed
+2026-12-22T01:07:33.825+00:00 run=7ccd989414b2 batch=2 files=2 read=140 inserted=140 ignored=0 quarantined=0 minutes=6 took=2.44s committed
+2026-12-22T01:07:37.151+00:00 run=7ccd989414b2 batch=3 files=1 read=83 inserted=79 ignored=3 quarantined=1 minutes=7 took=1.93s committed
+2026-12-22T01:07:42.054+00:00 run=7ccd989414b2 batch=4 files=1 read=112 inserted=111 ignored=0 quarantined=1 minutes=5 took=1.87s committed
+2026-12-22T01:07:47.059+00:00 run=7ccd989414b2 batch=5 files=2 read=142 inserted=142 ignored=0 quarantined=0 minutes=5 took=1.86s committed
+2026-12-22T01:07:52.295+00:00 run=7ccd989414b2 batch=6 files=2 read=93 inserted=91 ignored=0 quarantined=2 minutes=6 took=2.12s committed
+2026-12-22T01:07:57.004+00:00 run=7ccd989414b2 batch=7 files=1 read=96 inserted=95 ignored=0 quarantined=1 minutes=3 took=1.73s committed
+2026-12-22T01:08:01.852+00:00 run=7ccd989414b2 batch=8 files=2 read=216 inserted=213 ignored=1 quarantined=2 minutes=10 took=1.69s committed
+2026-12-22T01:08:06.946+00:00 run=7ccd989414b2 batch=9 files=2 read=184 inserted=184 ignored=0 quarantined=0 minutes=10 took=1.78s committed
+2026-12-22T01:08:11.598+00:00 run=7ccd989414b2 batch=10 files=1 read=40 inserted=39 ignored=0 quarantined=1 minutes=5 took=1.45s committed
+2026-12-22T01:08:16.807+00:00 run=7ccd989414b2 batch=11 files=2 read=144 inserted=144 ignored=0 quarantined=0 minutes=5 took=1.66s committed
+2026-12-22T01:08:22.096+00:00 run=7ccd989414b2 batch=12 files=2 read=155 inserted=151 ignored=4 quarantined=0 minutes=5 took=1.91s committed
+2026-12-22T01:08:27.386+00:00 run=7ccd989414b2 batch=13 files=1 read=60 inserted=57 ignored=3 quarantined=0 minutes=4 took=2.21s committed
+2026-12-22T01:08:32.020+00:00 run=7ccd989414b2 batch=14 files=2 read=172 inserted=168 ignored=3 quarantined=1 minutes=6 took=1.85s committed
+2026-12-22T01:08:36.801+00:00 run=7ccd989414b2 batch=15 files=2 read=165 inserted=163 ignored=0 quarantined=2 minutes=5 took=1.63s committed
+2026-12-22T01:08:41.966+00:00 run=7ccd989414b2 batch=16 files=1 read=103 inserted=101 ignored=2 quarantined=0 minutes=3 took=1.78s committed
+2026-12-22T01:08:46.764+00:00 run=7ccd989414b2 batch=17 files=2 read=194 inserted=189 ignored=4 quarantined=1 minutes=8 took=1.59s committed
+2026-12-22T01:08:52.067+00:00 run=7ccd989414b2 batch=18 files=2 read=224 inserted=223 ignored=0 quarantined=1 minutes=12 took=1.87s committed
+2026-12-22T01:08:56.663+00:00 run=7ccd989414b2 batch=19 files=1 read=41 inserted=41 ignored=0 quarantined=0 minutes=1 took=1.49s committed
+2026-12-22T01:09:01.684+00:00 run=7ccd989414b2 batch=20 files=2 read=133 inserted=133 ignored=0 quarantined=0 minutes=5 took=1.53s committed
+2026-12-22T01:09:06.925+00:00 run=7ccd989414b2 batch=21 files=2 read=149 inserted=149 ignored=0 quarantined=0 minutes=4 took=1.77s committed
+2026-12-22T01:09:12.063+00:00 run=7ccd989414b2 batch=22 files=1 read=115 inserted=114 ignored=0 quarantined=1 minutes=5 took=1.86s committed
+2026-12-22T01:09:16.918+00:00 run=7ccd989414b2 batch=23 files=2 read=105 inserted=104 ignored=0 quarantined=1 minutes=3 took=1.72s committed
+2026-12-22T01:09:21.781+00:00 run=7ccd989414b2 batch=24 files=2 read=194 inserted=194 ignored=0 quarantined=0 minutes=11 took=1.62s committed
+2026-12-22T01:09:27.417+00:00 run=7ccd989414b2 batch=25 files=1 read=43 inserted=43 ignored=0 quarantined=0 minutes=3 took=2.26s committed
+2026-12-22T01:09:32.065+00:00 run=7ccd989414b2 batch=26 files=2 read=132 inserted=131 ignored=0 quarantined=1 minutes=4 took=1.85s committed
+2026-12-22T01:09:36.760+00:00 run=7ccd989414b2 batch=27 files=2 read=169 inserted=167 ignored=0 quarantined=2 minutes=7 took=1.59s committed
+2026-12-22T01:09:41.629+00:00 run=7ccd989414b2 batch=28 files=1 read=117 inserted=115 ignored=0 quarantined=2 minutes=1 took=1.47s committed
+2026-12-22T01:09:47.224+00:00 run=7ccd989414b2 batch=29 files=2 read=143 inserted=142 ignored=0 quarantined=1 minutes=6 took=1.97s committed
+2026-12-22T01:09:53.360+00:00 run=7ccd989414b2 batch=30 files=2 read=147 inserted=147 ignored=0 quarantined=0 minutes=9 took=3.13s committed
+2026-12-22T01:09:57.790+00:00 run=7ccd989414b2 batch=31 files=1 read=50 inserted=50 ignored=0 quarantined=0 minutes=2 took=2.55s committed
+2026-12-22T01:10:02.384+00:00 run=7ccd989414b2 batch=32 files=2 read=145 inserted=140 ignored=4 quarantined=1 minutes=7 took=2.14s committed
+2026-12-22T01:10:07.088+00:00 run=7ccd989414b2 batch=33 files=2 read=192 inserted=192 ignored=0 quarantined=0 minutes=9 took=1.91s committed
+2026-12-22T01:10:13.374+00:00 run=7ccd989414b2 batch=34 files=1 read=56 inserted=56 ignored=0 quarantined=0 minutes=4 took=3.10s committed
+2026-12-22T01:10:16.683+00:00 run=7ccd989414b2 batch=35 files=2 read=169 inserted=167 ignored=0 quarantined=2 minutes=12 took=1.51s committed
+2026-12-22T01:10:22.430+00:00 run=7ccd989414b2 batch=36 files=2 read=165 inserted=164 ignored=0 quarantined=1 minutes=7 took=2.20s committed
+2026-12-22T01:10:26.899+00:00 run=7ccd989414b2 batch=37 files=1 read=125 inserted=121 ignored=3 quarantined=1 minutes=7 took=1.73s committed
+2026-12-22T01:10:31.551+00:00 run=7ccd989414b2 batch=38 files=2 read=197 inserted=194 ignored=3 quarantined=0 minutes=9 took=1.42s committed
+2026-12-22T01:10:37.701+00:00 run=7ccd989414b2 batch=39 files=2 read=155 inserted=153 ignored=0 quarantined=2 minutes=8 took=2.32s committed
+2026-12-22T01:10:41.893+00:00 run=7ccd989414b2 batch=40 files=1 read=60 inserted=60 ignored=0 quarantined=0 minutes=2 took=1.63s committed
+2026-12-22T01:10:46.686+00:00 run=7ccd989414b2 batch=41 files=2 read=129 inserted=126 ignored=1 quarantined=2 minutes=3 took=1.53s committed
+2026-12-22T01:10:51.555+00:00 run=7ccd989414b2 batch=42 files=2 read=99 inserted=99 ignored=0 quarantined=0 minutes=1 took=1.35s committed
+2026-12-22T01:10:56.983+00:00 run=7ccd989414b2 batch=43 files=1 read=81 inserted=81 ignored=0 quarantined=0 minutes=5 took=1.70s committed
+2026-12-22T01:11:01.835+00:00 run=7ccd989414b2 batch=44 files=2 read=159 inserted=156 ignored=0 quarantined=3 minutes=5 took=1.69s committed
+2026-12-22T01:11:06.539+00:00 run=7ccd989414b2 batch=45 files=2 read=146 inserted=137 ignored=6 quarantined=3 minutes=6 took=1.37s committed
+2026-12-22T01:11:11.778+00:00 run=7ccd989414b2 batch=46 files=1 read=112 inserted=112 ignored=0 quarantined=0 minutes=3 took=1.59s committed
+2026-12-22T01:11:16.712+00:00 run=7ccd989414b2 batch=47 files=2 read=172 inserted=172 ignored=0 quarantined=0 minutes=7 took=1.52s committed
+2026-12-22T01:11:21.868+00:00 run=7ccd989414b2 batch=48 files=2 read=197 inserted=193 ignored=4 quarantined=0 minutes=8 took=1.63s committed
+2026-12-22T01:11:26.799+00:00 run=7ccd989414b2 batch=49 files=1 read=47 inserted=47 ignored=0 quarantined=0 minutes=3 took=1.61s committed
+2026-12-22T01:11:31.691+00:00 run=7ccd989414b2 batch=50 files=2 read=130 inserted=124 ignored=4 quarantined=2 minutes=6 took=1.52s committed
+2026-12-22T01:11:36.928+00:00 run=7ccd989414b2 batch=51 files=2 read=194 inserted=194 ignored=0 quarantined=0 minutes=8 took=1.78s committed
+2026-12-22T01:11:41.849+00:00 run=7ccd989414b2 batch=52 files=1 read=66 inserted=65 ignored=0 quarantined=1 minutes=2 took=1.67s committed
+2026-12-22T01:11:46.715+00:00 run=7ccd989414b2 batch=53 files=2 read=96 inserted=92 ignored=3 quarantined=1 minutes=3 took=1.57s committed
+2026-12-22T01:11:52.286+00:00 run=7ccd989414b2 batch=54 files=2 read=117 inserted=115 ignored=2 quarantined=0 minutes=5 took=2.11s committed
+2026-12-22T01:11:56.466+00:00 run=7ccd989414b2 batch=55 files=1 read=69 inserted=68 ignored=0 quarantined=1 minutes=3 took=1.29s committed
+2026-12-22T01:12:01.386+00:00 run=7ccd989414b2 batch=56 files=2 read=186 inserted=179 ignored=4 quarantined=3 minutes=3 took=1.24s committed
+2026-12-22T01:12:06.446+00:00 run=7ccd989414b2 batch=57 files=2 read=162 inserted=162 ignored=0 quarantined=0 minutes=6 took=1.31s committed
+2026-12-22T01:12:11.653+00:00 run=7ccd989414b2 batch=58 files=1 read=104 inserted=101 ignored=2 quarantined=1 minutes=7 took=1.52s committed
+2026-12-22T01:12:16.677+00:00 run=7ccd989414b2 batch=59 files=2 read=155 inserted=153 ignored=0 quarantined=2 minutes=8 took=1.40s committed
+2026-12-22T01:12:21.527+00:00 run=7ccd989414b2 batch=60 files=2 read=216 inserted=215 ignored=0 quarantined=1 minutes=9 took=1.36s committed
+2026-12-22T01:12:26.901+00:00 run=7ccd989414b2 batch=61 files=1 read=69 inserted=68 ignored=0 quarantined=1 minutes=4 took=1.75s committed
+2026-12-22T01:12:31.970+00:00 run=7ccd989414b2 batch=62 files=2 read=186 inserted=185 ignored=0 quarantined=1 minutes=7 took=1.81s committed
+2026-12-22T01:12:37.166+00:00 run=7ccd989414b2 batch=63 files=2 read=101 inserted=98 ignored=0 quarantined=3 minutes=2 took=1.99s committed
+2026-12-22T01:12:41.728+00:00 run=7ccd989414b2 batch=64 files=1 read=64 inserted=61 ignored=3 quarantined=0 minutes=3 took=1.59s committed
+2026-12-22T01:12:46.408+00:00 run=7ccd989414b2 batch=65 files=2 read=186 inserted=186 ignored=0 quarantined=0 minutes=9 took=1.25s committed
+2026-12-22T01:12:51.427+00:00 run=7ccd989414b2 batch=66 files=2 read=174 inserted=173 ignored=0 quarantined=1 minutes=9 took=1.24s committed
+2026-12-22T01:12:56.515+00:00 run=7ccd989414b2 batch=67 files=1 read=90 inserted=90 ignored=0 quarantined=0 minutes=6 took=1.36s committed
+2026-12-22T01:13:01.954+00:00 run=7ccd989414b2 batch=68 files=2 read=173 inserted=170 ignored=2 quarantined=1 minutes=5 took=1.73s committed
+2026-12-22T01:13:06.785+00:00 run=7ccd989414b2 batch=69 files=2 read=153 inserted=152 ignored=0 quarantined=1 minutes=3 took=1.58s committed
+2026-12-22T01:13:11.948+00:00 run=7ccd989414b2 batch=70 files=1 read=50 inserted=48 ignored=2 quarantined=0 minutes=4 took=1.67s committed
+2026-12-22T01:13:16.420+00:00 run=7ccd989414b2 batch=71 files=2 read=141 inserted=140 ignored=0 quarantined=1 minutes=4 took=1.28s committed
+2026-12-22T01:13:21.483+00:00 run=7ccd989414b2 batch=72 files=2 read=163 inserted=159 ignored=3 quarantined=1 minutes=9 took=1.35s committed
+2026-12-22T01:13:26.421+00:00 run=7ccd989414b2 batch=73 files=1 read=49 inserted=49 ignored=0 quarantined=0 minutes=3 took=1.28s committed
+2026-12-22T01:13:31.645+00:00 run=7ccd989414b2 batch=74 files=2 read=212 inserted=211 ignored=0 quarantined=1 minutes=10 took=1.52s committed
+2026-12-22T01:13:36.917+00:00 run=7ccd989414b2 batch=75 files=2 read=145 inserted=142 ignored=0 quarantined=3 minutes=4 took=1.76s committed
+2026-12-22T01:13:41.727+00:00 run=7ccd989414b2 batch=76 files=1 read=82 inserted=80 ignored=1 quarantined=1 minutes=3 took=1.52s committed
+2026-12-22T01:13:46.935+00:00 run=7ccd989414b2 batch=77 files=2 read=143 inserted=142 ignored=0 quarantined=1 minutes=6 took=1.73s committed
+2026-12-22T01:13:52.289+00:00 run=7ccd989414b2 batch=78 files=2 read=196 inserted=196 ignored=0 quarantined=0 minutes=5 took=1.99s committed
+2026-12-22T01:13:56.933+00:00 run=7ccd989414b2 batch=79 files=1 read=71 inserted=69 ignored=2 quarantined=0 minutes=7 took=1.76s committed
+2026-12-22T01:14:01.269+00:00 run=7ccd989414b2 batch=80 files=2 read=156 inserted=152 ignored=3 quarantined=1 minutes=7 took=1.11s committed
+2026-12-22T01:14:06.256+00:00 run=7ccd989414b2 batch=81 files=2 read=172 inserted=172 ignored=0 quarantined=0 minutes=6 took=1.12s committed
+2026-12-22T01:14:11.677+00:00 run=7ccd989414b2 batch=82 files=1 read=62 inserted=62 ignored=0 quarantined=0 minutes=2 took=1.50s committed
+2026-12-22T01:14:16.384+00:00 run=7ccd989414b2 batch=83 files=2 read=185 inserted=183 ignored=0 quarantined=2 minutes=5 took=1.24s committed
+2026-12-22T01:14:22.014+00:00 run=7ccd989414b2 batch=84 files=2 read=175 inserted=175 ignored=0 quarantined=0 minutes=7 took=1.73s committed
+2026-12-22T01:14:26.918+00:00 run=7ccd989414b2 batch=85 files=1 read=97 inserted=97 ignored=0 quarantined=0 minutes=5 took=1.64s committed
+2026-12-22T01:14:31.843+00:00 run=7ccd989414b2 batch=86 files=2 read=148 inserted=148 ignored=0 quarantined=0 minutes=4 took=1.65s committed
+2026-12-22T01:14:36.476+00:00 run=7ccd989414b2 batch=87 files=2 read=126 inserted=122 ignored=3 quarantined=1 minutes=4 took=1.32s committed
+2026-12-22T01:14:41.455+00:00 run=7ccd989414b2 batch=88 files=1 read=65 inserted=61 ignored=3 quarantined=1 minutes=8 took=1.31s committed
+2026-12-22T01:14:46.512+00:00 run=7ccd989414b2 batch=89 files=2 read=102 inserted=100 ignored=2 quarantined=0 minutes=4 took=1.36s committed
+2026-12-22T01:14:51.362+00:00 run=7ccd989414b2 batch=90 files=2 read=140 inserted=136 ignored=2 quarantined=2 minutes=3 took=1.22s committed
+2026-12-22T01:14:56.513+00:00 run=7ccd989414b2 batch=91 files=1 read=114 inserted=110 ignored=4 quarantined=0 minutes=4 took=1.37s committed
+2026-12-22T01:15:01.372+00:00 run=7ccd989414b2 batch=92 files=2 read=175 inserted=174 ignored=1 quarantined=0 minutes=6 took=1.19s committed
+2026-12-22T01:15:06.348+00:00 run=7ccd989414b2 batch=93 files=2 read=154 inserted=153 ignored=1 quarantined=0 minutes=8 took=1.21s committed
+2026-12-22T01:15:11.496+00:00 run=7ccd989414b2 batch=94 files=1 read=40 inserted=40 ignored=0 quarantined=0 minutes=3 took=1.33s committed
+2026-12-22T01:15:16.398+00:00 run=7ccd989414b2 batch=95 files=2 read=153 inserted=152 ignored=0 quarantined=1 minutes=6 took=1.23s committed
+2026-12-22T01:15:21.618+00:00 run=7ccd989414b2 batch=96 files=2 read=107 inserted=106 ignored=0 quarantined=1 minutes=7 took=1.47s committed
+2026-12-22T01:15:26.944+00:00 run=7ccd989414b2 batch=97 files=1 read=59 inserted=59 ignored=0 quarantined=0 minutes=5 took=1.77s committed
+2026-12-22T01:15:32.538+00:00 run=7ccd989414b2 batch=98 files=2 read=178 inserted=170 ignored=7 quarantined=1 minutes=4 took=2.35s committed
+2026-12-22T01:15:36.788+00:00 run=7ccd989414b2 batch=99 files=1 read=68 inserted=68 ignored=0 quarantined=0 minutes=4 took=1.59s committed
+2026-12-22T01:15:41.645+00:00 run=7ccd989414b2 batch=100 files=2 read=99 inserted=98 ignored=0 quarantined=1 minutes=5 took=1.49s committed
+2026-12-22T01:15:46.704+00:00 run=7ccd989414b2 batch=101 files=2 read=145 inserted=141 ignored=3 quarantined=1 minutes=1 took=1.53s committed
+2026-12-22T01:15:51.299+00:00 run=7ccd989414b2 batch=102 files=1 read=75 inserted=71 ignored=4 quarantined=0 minutes=2 took=1.13s committed
+2026-12-22T01:15:56.496+00:00 run=7ccd989414b2 batch=103 files=2 read=89 inserted=85 ignored=2 quarantined=2 minutes=5 took=1.35s committed
+2026-12-22T01:16:01.592+00:00 run=7ccd989414b2 batch=104 files=2 read=190 inserted=183 ignored=6 quarantined=1 minutes=7 took=1.43s committed
+2026-12-22T01:16:06.396+00:00 run=7ccd989414b2 batch=105 files=1 read=42 inserted=42 ignored=0 quarantined=0 minutes=6 took=1.25s committed
+2026-12-22T01:16:11.508+00:00 run=7ccd989414b2 batch=106 files=2 read=137 inserted=137 ignored=0 quarantined=0 minutes=10 took=1.37s committed
+2026-12-22T01:16:16.697+00:00 run=7ccd989414b2 batch=107 files=2 read=200 inserted=199 ignored=0 quarantined=1 minutes=9 took=1.55s committed
+2026-12-22T01:16:21.698+00:00 run=7ccd989414b2 batch=108 files=1 read=62 inserted=61 ignored=0 quarantined=1 minutes=5 took=1.54s committed
+2026-12-22T01:16:26.845+00:00 run=7ccd989414b2 batch=109 files=2 read=166 inserted=165 ignored=0 quarantined=1 minutes=6 took=1.62s committed
+2026-12-22T01:16:31.495+00:00 run=7ccd989414b2 batch=110 files=2 read=143 inserted=142 ignored=0 quarantined=1 minutes=4 took=1.31s committed
+2026-12-22T01:16:36.698+00:00 run=7ccd989414b2 batch=111 files=1 read=51 inserted=50 ignored=1 quarantined=0 minutes=1 took=1.48s committed
+2026-12-22T01:16:41.463+00:00 run=7ccd989414b2 batch=112 files=2 read=169 inserted=169 ignored=0 quarantined=0 minutes=8 took=1.31s committed
+2026-12-22T01:16:46.667+00:00 run=7ccd989414b2 batch=113 files=2 read=158 inserted=153 ignored=3 quarantined=2 minutes=8 took=1.48s committed
+2026-12-22T01:16:51.466+00:00 run=7ccd989414b2 batch=114 files=1 read=101 inserted=96 ignored=4 quarantined=1 minutes=5 took=1.26s committed
+2026-12-22T01:16:56.499+00:00 run=7ccd989414b2 batch=115 files=2 read=156 inserted=151 ignored=4 quarantined=1 minutes=6 took=1.32s committed
+2026-12-22T01:17:01.454+00:00 run=7ccd989414b2 batch=116 files=2 read=215 inserted=207 ignored=4 quarantined=4 minutes=11 took=1.29s committed
+2026-12-22T01:17:06.688+00:00 run=7ccd989414b2 batch=117 files=1 read=109 inserted=105 ignored=3 quarantined=1 minutes=4 took=1.50s committed
+2026-12-22T01:17:11.551+00:00 run=7ccd989414b2 batch=118 files=2 read=150 inserted=149 ignored=0 quarantined=1 minutes=3 took=1.38s committed
+2026-12-22T01:17:16.672+00:00 run=7ccd989414b2 batch=119 files=2 read=161 inserted=159 ignored=0 quarantined=2 minutes=6 took=1.50s committed
+2026-12-22T01:17:22.336+00:00 run=7ccd989414b2 batch=120 files=1 read=111 inserted=109 ignored=0 quarantined=2 minutes=5 took=2.15s committed
+2026-12-22T01:17:26.750+00:00 run=7ccd989414b2 batch=121 files=2 read=172 inserted=172 ignored=0 quarantined=0 minutes=7 took=1.61s committed
+2026-12-22T01:17:31.549+00:00 run=7ccd989414b2 batch=122 files=2 read=149 inserted=149 ignored=0 quarantined=0 minutes=6 took=1.39s committed
+2026-12-22T01:17:36.415+00:00 run=7ccd989414b2 batch=123 files=1 read=98 inserted=98 ignored=0 quarantined=0 minutes=6 took=1.26s committed
+2026-12-22T01:17:41.521+00:00 run=7ccd989414b2 batch=124 files=2 read=176 inserted=176 ignored=0 quarantined=0 minutes=5 took=1.35s committed
+2026-12-22T01:17:47.204+00:00 run=7ccd989414b2 batch=125 files=2 read=147 inserted=147 ignored=0 quarantined=0 minutes=6 took=2.04s committed
+2026-12-22T01:17:51.948+00:00 run=7ccd989414b2 batch=126 files=1 read=61 inserted=59 ignored=2 quarantined=0 minutes=1 took=1.73s committed
+2026-12-22T01:17:56.618+00:00 run=7ccd989414b2 batch=127 files=2 read=191 inserted=191 ignored=0 quarantined=0 minutes=7 took=1.47s committed
+2026-12-22T01:18:01.600+00:00 run=7ccd989414b2 batch=128 files=2 read=143 inserted=139 ignored=4 quarantined=0 minutes=5 took=1.39s committed
+2026-12-22T01:18:06.358+00:00 run=7ccd989414b2 batch=129 files=1 read=60 inserted=59 ignored=0 quarantined=1 minutes=7 took=1.17s committed
+2026-12-22T01:18:11.996+00:00 run=7ccd989414b2 batch=130 files=2 read=110 inserted=102 ignored=6 quarantined=2 minutes=6 took=1.83s committed
+2026-12-22T01:18:16.308+00:00 run=7ccd989414b2 batch=131 files=2 read=132 inserted=128 ignored=3 quarantined=1 minutes=7 took=1.18s committed
+2026-12-22T01:18:21.448+00:00 run=7ccd989414b2 batch=132 files=1 read=72 inserted=72 ignored=0 quarantined=0 minutes=6 took=1.28s committed
+2026-12-22T01:18:26.579+00:00 run=7ccd989414b2 batch=133 files=2 read=152 inserted=152 ignored=0 quarantined=0 minutes=4 took=1.39s committed
+2026-12-22T01:18:31.354+00:00 run=7ccd989414b2 batch=134 files=2 read=153 inserted=153 ignored=0 quarantined=0 minutes=5 took=1.21s committed
+2026-12-22T01:18:36.670+00:00 run=7ccd989414b2 batch=135 files=1 read=68 inserted=66 ignored=0 quarantined=2 minutes=5 took=1.51s committed
+2026-12-22T01:18:41.497+00:00 run=7ccd989414b2 batch=136 files=2 read=149 inserted=149 ignored=0 quarantined=0 minutes=4 took=1.35s committed
+2026-12-22T01:18:46.407+00:00 run=7ccd989414b2 batch=137 files=2 read=166 inserted=163 ignored=1 quarantined=2 minutes=7 took=1.25s committed
+2026-12-22T01:18:51.313+00:00 run=7ccd989414b2 batch=138 files=1 read=84 inserted=84 ignored=0 quarantined=0 minutes=6 took=1.18s committed
+2026-12-22T01:18:56.323+00:00 run=7ccd989414b2 batch=139 files=2 read=200 inserted=196 ignored=3 quarantined=1 minutes=9 took=1.14s committed
+2026-12-22T01:19:01.442+00:00 run=7ccd989414b2 batch=140 files=2 read=127 inserted=127 ignored=0 quarantined=0 minutes=4 took=1.28s committed
+2026-12-22T01:19:06.628+00:00 run=7ccd989414b2 batch=141 files=1 read=59 inserted=54 ignored=4 quarantined=1 minutes=5 took=1.42s committed
+2026-12-22T01:19:11.329+00:00 run=7ccd989414b2 batch=142 files=2 read=172 inserted=170 ignored=0 quarantined=2 minutes=9 took=1.19s committed
+2026-12-22T01:19:16.712+00:00 run=7ccd989414b2 batch=143 files=2 read=196 inserted=196 ignored=0 quarantined=0 minutes=6 took=1.50s committed
+2026-12-22T01:19:21.400+00:00 run=7ccd989414b2 batch=144 files=1 read=74 inserted=73 ignored=1 quarantined=0 minutes=3 took=1.25s committed
+2026-12-22T01:19:26.454+00:00 run=7ccd989414b2 batch=145 files=2 read=191 inserted=189 ignored=2 quarantined=0 minutes=6 took=1.30s committed
+2026-12-22T01:19:31.489+00:00 run=7ccd989414b2 batch=146 files=2 read=175 inserted=169 ignored=5 quarantined=1 minutes=6 took=1.34s committed
+2026-12-22T01:19:36.391+00:00 run=7ccd989414b2 batch=147 files=1 read=51 inserted=49 ignored=2 quarantined=0 minutes=2 took=1.23s committed
+2026-12-22T01:19:41.358+00:00 run=7ccd989414b2 batch=148 files=2 read=95 inserted=93 ignored=2 quarantined=0 minutes=3 took=1.19s committed
+2026-12-22T01:19:46.535+00:00 run=7ccd989414b2 batch=149 files=2 read=142 inserted=142 ignored=0 quarantined=0 minutes=5 took=1.34s committed
+2026-12-22T01:19:51.282+00:00 run=7ccd989414b2 batch=150 files=1 read=87 inserted=86 ignored=0 quarantined=1 minutes=2 took=1.14s committed
+2026-12-22T01:19:56.261+00:00 run=7ccd989414b2 batch=151 files=2 read=168 inserted=167 ignored=0 quarantined=1 minutes=9 took=1.11s committed
+2026-12-22T01:20:01.566+00:00 run=7ccd989414b2 batch=152 files=2 read=91 inserted=88 ignored=3 quarantined=0 minutes=3 took=1.37s committed
+2026-12-22T01:20:08.139+00:00 run=7ccd989414b2 batch=153 files=1 read=122 inserted=122 ignored=0 quarantined=0 minutes=7 took=2.86s committed
+2026-12-22T01:20:11.650+00:00 run=7ccd989414b2 batch=154 files=2 read=201 inserted=200 ignored=0 quarantined=1 minutes=9 took=1.46s committed
+2026-12-22T01:20:16.845+00:00 run=7ccd989414b2 batch=155 files=2 read=155 inserted=153 ignored=0 quarantined=2 minutes=8 took=1.57s committed
+2026-12-22T01:20:21.337+00:00 run=7ccd989414b2 batch=156 files=1 read=73 inserted=73 ignored=0 quarantined=0 minutes=4 took=1.21s committed
+2026-12-22T01:20:26.385+00:00 run=7ccd989414b2 batch=157 files=2 read=170 inserted=169 ignored=0 quarantined=1 minutes=7 took=1.20s committed
+2026-12-22T01:20:31.327+00:00 run=7ccd989414b2 batch=158 files=2 read=218 inserted=216 ignored=0 quarantined=2 minutes=10 took=1.19s committed
+2026-12-22T01:20:36.811+00:00 run=7ccd989414b2 batch=159 files=1 read=92 inserted=92 ignored=0 quarantined=0 minutes=4 took=1.53s committed
+2026-12-22T01:20:42.147+00:00 run=7ccd989414b2 batch=160 files=2 read=158 inserted=156 ignored=0 quarantined=2 minutes=6 took=1.88s committed
+2026-12-22T01:20:47.493+00:00 run=7ccd989414b2 batch=161 files=2 read=206 inserted=202 ignored=2 quarantined=2 minutes=7 took=2.21s committed
+2026-12-22T01:20:52.489+00:00 run=7ccd989414b2 batch=162 files=1 read=120 inserted=117 ignored=3 quarantined=0 minutes=4 took=2.29s committed
+2026-12-22T01:20:56.848+00:00 run=7ccd989414b2 batch=163 files=2 read=131 inserted=129 ignored=1 quarantined=1 minutes=5 took=1.65s committed
+2026-12-22T01:21:01.511+00:00 run=7ccd989414b2 batch=164 files=2 read=154 inserted=154 ignored=0 quarantined=0 minutes=3 took=1.29s committed
+2026-12-22T01:21:06.590+00:00 run=7ccd989414b2 batch=165 files=1 read=58 inserted=57 ignored=0 quarantined=1 minutes=3 took=1.43s committed
+2026-12-22T01:21:11.595+00:00 run=7ccd989414b2 batch=166 files=2 read=153 inserted=149 ignored=3 quarantined=1 minutes=6 took=1.42s committed
+2026-12-22T01:21:16.692+00:00 run=7ccd989414b2 batch=167 files=2 read=112 inserted=111 ignored=1 quarantined=0 minutes=6 took=1.53s committed
+2026-12-22T01:21:21.489+00:00 run=7ccd989414b2 batch=168 files=1 read=105 inserted=105 ignored=0 quarantined=0 minutes=3 took=1.32s committed
+2026-12-22T01:21:26.600+00:00 run=7ccd989414b2 batch=169 files=2 read=207 inserted=202 ignored=4 quarantined=1 minutes=12 took=1.32s committed
+2026-12-22T01:21:31.370+00:00 run=7ccd989414b2 batch=170 files=2 read=210 inserted=206 ignored=4 quarantined=0 minutes=8 took=1.23s committed
+2026-12-22T01:21:36.470+00:00 run=7ccd989414b2 batch=171 files=1 read=101 inserted=101 ignored=0 quarantined=0 minutes=4 took=1.30s committed
+2026-12-22T01:21:41.450+00:00 run=7ccd989414b2 batch=172 files=2 read=153 inserted=151 ignored=1 quarantined=1 minutes=7 took=1.29s committed
+2026-12-22T01:21:46.510+00:00 run=7ccd989414b2 batch=173 files=2 read=150 inserted=150 ignored=0 quarantined=0 minutes=7 took=1.37s committed
+2026-12-22T01:21:51.421+00:00 run=7ccd989414b2 batch=174 files=1 read=58 inserted=58 ignored=0 quarantined=0 minutes=3 took=1.27s committed
+2026-12-22T01:21:56.321+00:00 run=7ccd989414b2 batch=175 files=2 read=171 inserted=169 ignored=1 quarantined=1 minutes=6 took=1.17s committed
+2026-12-22T01:22:01.389+00:00 run=7ccd989414b2 batch=176 files=2 read=181 inserted=174 ignored=4 quarantined=3 minutes=7 took=1.23s committed
+2026-12-22T01:22:06.517+00:00 run=7ccd989414b2 batch=177 files=1 read=112 inserted=111 ignored=0 quarantined=1 minutes=8 took=1.33s committed
+2026-12-22T01:22:11.768+00:00 run=7ccd989414b2 batch=178 files=2 read=153 inserted=152 ignored=0 quarantined=1 minutes=7 took=1.59s committed
+2026-12-22T01:22:16.493+00:00 run=7ccd989414b2 batch=179 files=2 read=156 inserted=156 ignored=0 quarantined=0 minutes=5 took=1.28s committed
+2026-12-22T01:22:21.825+00:00 run=7ccd989414b2 batch=180 files=1 read=103 inserted=98 ignored=4 quarantined=1 minutes=3 took=1.59s committed
+2026-12-22T01:22:26.409+00:00 run=7ccd989414b2 batch=181 files=2 read=135 inserted=134 ignored=0 quarantined=1 minutes=5 took=1.27s committed
+2026-12-22T01:22:31.553+00:00 run=7ccd989414b2 batch=182 files=2 read=213 inserted=212 ignored=0 quarantined=1 minutes=6 took=1.41s committed
+2026-12-22T01:22:36.395+00:00 run=7ccd989414b2 batch=183 files=1 read=62 inserted=62 ignored=0 quarantined=0 minutes=2 took=1.22s committed
+2026-12-22T01:22:41.357+00:00 run=7ccd989414b2 batch=184 files=2 read=173 inserted=171 ignored=0 quarantined=2 minutes=6 took=1.20s committed
+2026-12-22T01:22:46.902+00:00 run=7ccd989414b2 batch=185 files=2 read=119 inserted=117 ignored=1 quarantined=1 minutes=10 took=1.73s committed
+2026-12-22T01:22:51.315+00:00 run=7ccd989414b2 batch=186 files=1 read=86 inserted=85 ignored=0 quarantined=1 minutes=1 took=1.11s committed
+2026-12-22T01:22:56.605+00:00 run=7ccd989414b2 batch=187 files=2 read=205 inserted=205 ignored=0 quarantined=0 minutes=6 took=1.43s committed
+2026-12-22T01:23:01.290+00:00 run=7ccd989414b2 batch=188 files=2 read=146 inserted=145 ignored=1 quarantined=0 minutes=4 took=1.13s committed
+2026-12-22T01:23:06.408+00:00 run=7ccd989414b2 batch=189 files=1 read=112 inserted=112 ignored=0 quarantined=0 minutes=6 took=1.24s committed
+2026-12-22T01:23:11.466+00:00 run=7ccd989414b2 batch=190 files=2 read=89 inserted=88 ignored=0 quarantined=1 minutes=4 took=1.26s committed
+2026-12-22T01:23:16.230+00:00 run=7ccd989414b2 batch=191 files=2 read=225 inserted=224 ignored=0 quarantined=1 minutes=8 took=1.09s committed
+2026-12-22T01:23:21.426+00:00 run=7ccd989414b2 batch=192 files=1 read=55 inserted=55 ignored=0 quarantined=0 minutes=5 took=1.26s committed
+2026-12-22T01:23:26.531+00:00 run=7ccd989414b2 batch=193 files=2 read=134 inserted=133 ignored=0 quarantined=1 minutes=8 took=1.39s committed
+2026-12-22T01:23:31.610+00:00 run=7ccd989414b2 batch=194 files=1 read=59 inserted=58 ignored=0 quarantined=1 minutes=3 took=1.40s committed
+2026-12-22T01:23:36.941+00:00 run=7ccd989414b2 batch=195 files=2 read=169 inserted=169 ignored=0 quarantined=0 minutes=7 took=1.62s committed
+2026-12-22T01:23:41.502+00:00 run=7ccd989414b2 batch=196 files=2 read=148 inserted=148 ignored=0 quarantined=0 minutes=5 took=1.35s committed
+2026-12-22T01:23:46.478+00:00 run=7ccd989414b2 batch=197 files=1 read=67 inserted=67 ignored=0 quarantined=0 minutes=1 took=1.33s committed
+2026-12-22T01:23:51.575+00:00 run=7ccd989414b2 batch=198 files=2 read=120 inserted=114 ignored=2 quarantined=4 minutes=5 took=1.41s committed
+2026-12-22T01:23:56.633+00:00 run=7ccd989414b2 batch=199 files=2 read=226 inserted=222 ignored=4 quarantined=0 minutes=8 took=1.47s committed
+2026-12-22T01:24:01.543+00:00 run=7ccd989414b2 batch=200 files=1 read=85 inserted=85 ignored=0 quarantined=0 minutes=9 took=1.39s committed
+2026-12-22T01:24:06.412+00:00 run=7ccd989414b2 batch=201 files=2 read=159 inserted=159 ignored=0 quarantined=0 minutes=5 took=1.26s committed
+2026-12-22T01:24:11.314+00:00 run=7ccd989414b2 batch=202 files=2 read=194 inserted=193 ignored=0 quarantined=1 minutes=4 took=1.17s committed
+2026-12-22T01:24:16.316+00:00 run=7ccd989414b2 batch=203 files=1 read=72 inserted=68 ignored=3 quarantined=1 minutes=3 took=1.16s committed
+2026-12-22T01:24:21.297+00:00 run=7ccd989414b2 batch=204 files=2 read=163 inserted=159 ignored=3 quarantined=1 minutes=8 took=1.12s committed
+2026-12-22T01:24:26.314+00:00 run=7ccd989414b2 batch=205 files=2 read=144 inserted=143 ignored=0 quarantined=1 minutes=5 took=1.18s committed
+2026-12-22T01:24:31.297+00:00 run=7ccd989414b2 batch=206 files=1 read=117 inserted=117 ignored=0 quarantined=0 minutes=5 took=1.16s committed
+2026-12-22T01:24:36.335+00:00 run=7ccd989414b2 batch=207 files=2 read=110 inserted=106 ignored=3 quarantined=1 minutes=5 took=1.18s committed
+2026-12-22T01:24:41.362+00:00 run=7ccd989414b2 batch=208 files=2 read=145 inserted=142 ignored=2 quarantined=1 minutes=6 took=1.21s committed
+2026-12-22T01:24:46.449+00:00 run=7ccd989414b2 batch=209 files=1 read=57 inserted=56 ignored=0 quarantined=1 minutes=2 took=1.30s committed
+2026-12-22T01:24:51.441+00:00 run=7ccd989414b2 batch=210 files=2 read=161 inserted=159 ignored=1 quarantined=1 minutes=6 took=1.30s committed
+2026-12-22T01:24:56.421+00:00 run=7ccd989414b2 batch=211 files=2 read=189 inserted=189 ignored=0 quarantined=0 minutes=7 took=1.28s committed
+2026-12-22T01:25:01.312+00:00 run=7ccd989414b2 batch=212 files=1 read=76 inserted=73 ignored=1 quarantined=2 minutes=3 took=1.15s committed
+2026-12-22T01:25:06.349+00:00 run=7ccd989414b2 batch=213 files=2 read=164 inserted=164 ignored=0 quarantined=0 minutes=8 took=1.20s committed
+2026-12-22T01:25:11.323+00:00 run=7ccd989414b2 batch=214 files=2 read=102 inserted=102 ignored=0 quarantined=0 minutes=6 took=1.18s committed
+2026-12-22T01:25:16.270+00:00 run=7ccd989414b2 batch=215 files=1 read=40 inserted=40 ignored=0 quarantined=0 minutes=4 took=1.14s committed
+2026-12-22T01:25:21.343+00:00 run=7ccd989414b2 batch=216 files=2 read=194 inserted=190 ignored=0 quarantined=4 minutes=8 took=1.21s committed
+2026-12-22T01:25:26.373+00:00 run=7ccd989414b2 batch=217 files=2 read=128 inserted=126 ignored=2 quarantined=0 minutes=5 took=1.23s committed
+2026-12-22T01:25:31.327+00:00 run=7ccd989414b2 batch=218 files=1 read=51 inserted=50 ignored=0 quarantined=1 minutes=3 took=1.16s committed
+2026-12-22T01:25:36.358+00:00 run=7ccd989414b2 batch=219 files=2 read=129 inserted=128 ignored=0 quarantined=1 minutes=2 took=1.20s committed
+2026-12-22T01:25:41.373+00:00 run=7ccd989414b2 batch=220 files=2 read=149 inserted=146 ignored=0 quarantined=3 minutes=1 took=1.23s committed
+2026-12-22T01:25:46.462+00:00 run=7ccd989414b2 batch=221 files=1 read=101 inserted=100 ignored=0 quarantined=1 minutes=4 took=1.32s committed
+2026-12-22T01:25:51.263+00:00 run=7ccd989414b2 batch=222 files=2 read=198 inserted=197 ignored=0 quarantined=1 minutes=11 took=1.11s committed
+2026-12-22T01:25:56.303+00:00 run=7ccd989414b2 batch=223 files=2 read=131 inserted=130 ignored=0 quarantined=1 minutes=7 took=1.14s committed
+2026-12-22T01:26:01.275+00:00 run=7ccd989414b2 batch=224 files=1 read=117 inserted=116 ignored=0 quarantined=1 minutes=7 took=1.12s committed
+2026-12-22T01:26:06.374+00:00 run=7ccd989414b2 batch=225 files=2 read=219 inserted=216 ignored=0 quarantined=3 minutes=10 took=1.24s committed
+2026-12-22T01:26:11.626+00:00 run=7ccd989414b2 batch=226 files=2 read=139 inserted=138 ignored=0 quarantined=1 minutes=7 took=1.46s committed
+2026-12-22T01:26:16.348+00:00 run=7ccd989414b2 batch=227 files=1 read=71 inserted=69 ignored=2 quarantined=0 minutes=4 took=1.21s committed
+2026-12-22T01:26:21.301+00:00 run=7ccd989414b2 batch=228 files=2 read=159 inserted=158 ignored=0 quarantined=1 minutes=5 took=1.16s committed
+2026-12-22T01:26:26.705+00:00 run=7ccd989414b2 batch=229 files=2 read=165 inserted=165 ignored=0 quarantined=0 minutes=9 took=1.52s committed
+2026-12-22T01:26:31.263+00:00 run=7ccd989414b2 batch=230 files=1 read=90 inserted=89 ignored=0 quarantined=1 minutes=2 took=1.11s committed
+2026-12-22T01:26:36.612+00:00 run=7ccd989414b2 batch=231 files=2 read=168 inserted=168 ignored=0 quarantined=0 minutes=6 took=1.46s committed
+2026-12-22T01:26:41.258+00:00 run=7ccd989414b2 batch=232 files=2 read=151 inserted=148 ignored=2 quarantined=1 minutes=4 took=1.12s committed
+2026-12-22T01:26:46.337+00:00 run=7ccd989414b2 batch=233 files=1 read=90 inserted=90 ignored=0 quarantined=0 minutes=3 took=1.19s committed
+2026-12-22T01:26:51.370+00:00 run=7ccd989414b2 batch=234 files=2 read=138 inserted=135 ignored=3 quarantined=0 minutes=6 took=1.22s committed
+2026-12-22T01:26:56.384+00:00 run=7ccd989414b2 batch=235 files=2 read=202 inserted=199 ignored=3 quarantined=0 minutes=4 took=1.23s committed
+2026-12-22T01:27:01.593+00:00 run=7ccd989414b2 batch=236 files=1 read=81 inserted=81 ignored=0 quarantined=0 minutes=4 took=1.35s committed
+2026-12-22T01:27:06.522+00:00 run=7ccd989414b2 batch=237 files=2 read=113 inserted=113 ignored=0 quarantined=0 minutes=7 took=1.36s committed
+2026-12-22T01:27:11.506+00:00 run=7ccd989414b2 batch=238 files=2 read=110 inserted=109 ignored=0 quarantined=1 minutes=2 took=1.31s committed
+2026-12-22T01:27:16.797+00:00 run=7ccd989414b2 batch=239 files=1 read=119 inserted=118 ignored=0 quarantined=1 minutes=8 took=1.65s committed
+2026-12-22T01:27:22.019+00:00 run=7ccd989414b2 batch=240 files=16 read=1296 inserted=1283 ignored=7 quarantined=6 minutes=28 took=1.86s committed
+2026-12-22T01:27:26.769+00:00 run=7ccd989414b2 batch=241 files=20 read=1615 inserted=1593 ignored=19 quarantined=3 minutes=32 took=1.62s committed
+2026-12-22T01:27:31.623+00:00 run=7ccd989414b2 batch=242 files=21 read=1614 inserted=1601 ignored=10 quarantined=3 minutes=25 took=1.47s committed
+2026-12-22T01:27:36.548+00:00 run=7ccd989414b2 batch=243 files=20 read=1579 inserted=1556 ignored=17 quarantined=6 minutes=28 took=1.36s committed
+2026-12-22T01:27:42.024+00:00 run=7ccd989414b2 batch=244 files=21 read=1597 inserted=1568 ignored=26 quarantined=3 minutes=26 took=1.86s committed
+2026-12-22T01:27:47.083+00:00 run=7ccd989414b2 batch=245 files=19 read=1622 inserted=1604 ignored=11 quarantined=7 minutes=28 took=1.88s committed
+2026-12-22T01:27:52.076+00:00 run=7ccd989414b2 batch=246 files=21 read=1629 inserted=1608 ignored=17 quarantined=4 minutes=25 took=1.91s committed
+2026-12-22T01:27:56.774+00:00 run=7ccd989414b2 batch=247 files=20 read=1543 inserted=1521 ignored=19 quarantined=3 minutes=23 took=1.61s committed
+2026-12-22T01:28:01.800+00:00 run=7ccd989414b2 batch=248 files=24 read=1644 inserted=1612 ignored=30 quarantined=2 minutes=27 took=1.62s committed
+2026-12-22T01:28:06.561+00:00 run=7ccd989414b2 batch=249 files=19 read=1579 inserted=1546 ignored=24 quarantined=9 minutes=31 took=1.38s committed
+2026-12-22T01:28:11.777+00:00 run=7ccd989414b2 batch=250 files=21 read=1622 inserted=1601 ignored=17 quarantined=4 minutes=25 took=1.58s committed
+2026-12-22T01:28:17.064+00:00 run=7ccd989414b2 batch=251 files=20 read=1600 inserted=1583 ignored=11 quarantined=6 minutes=28 took=1.90s committed
+2026-12-22T01:28:21.774+00:00 run=7ccd989414b2 batch=252 files=20 read=1551 inserted=1531 ignored=16 quarantined=4 minutes=28 took=1.61s committed
+2026-12-22T01:28:26.746+00:00 run=7ccd989414b2 batch=253 files=20 read=1677 inserted=1657 ignored=16 quarantined=4 minutes=31 took=1.54s committed
+2026-12-22T01:28:31.822+00:00 run=7ccd989414b2 batch=254 files=18 read=1598 inserted=1576 ignored=16 quarantined=6 minutes=32 took=1.66s committed
+2026-12-22T01:28:36.987+00:00 run=7ccd989414b2 batch=255 files=20 read=1614 inserted=1599 ignored=10 quarantined=5 minutes=24 took=1.82s committed
+2026-12-22T01:28:41.758+00:00 run=7ccd989414b2 batch=256 files=19 read=1524 inserted=1511 ignored=9 quarantined=4 minutes=27 took=1.58s committed
+2026-12-22T01:28:47.202+00:00 run=7ccd989414b2 batch=257 files=22 read=1646 inserted=1620 ignored=20 quarantined=6 minutes=24 took=2.03s committed
+2026-12-22T01:28:52.170+00:00 run=7ccd989414b2 batch=258 files=20 read=1631 inserted=1613 ignored=13 quarantined=5 minutes=29 took=1.96s committed
+2026-12-22T01:28:56.746+00:00 run=7ccd989414b2 batch=259 files=20 read=1592 inserted=1579 ignored=12 quarantined=1 minutes=25 took=1.54s committed
+2026-12-22T01:29:01.768+00:00 run=7ccd989414b2 batch=260 files=20 read=1535 inserted=1504 ignored=20 quarantined=11 minutes=31 took=1.58s committed
+2026-12-22T01:29:06.665+00:00 run=7ccd989414b2 batch=261 files=20 read=1655 inserted=1637 ignored=13 quarantined=5 minutes=31 took=1.51s committed
+2026-12-22T01:29:11.716+00:00 run=7ccd989414b2 batch=262 files=19 read=1591 inserted=1572 ignored=13 quarantined=6 minutes=26 took=1.53s committed
+2026-12-22T01:29:16.848+00:00 run=7ccd989414b2 batch=263 files=19 read=1567 inserted=1543 ignored=13 quarantined=11 minutes=31 took=1.67s committed
+2026-12-22T01:29:21.701+00:00 run=7ccd989414b2 batch=264 files=21 read=1589 inserted=1567 ignored=15 quarantined=7 minutes=29 took=1.54s committed
+2026-12-22T01:29:26.758+00:00 run=7ccd989414b2 batch=265 files=17 read=1630 inserted=1617 ignored=6 quarantined=7 minutes=26 took=1.60s committed
+2026-12-22T01:29:31.558+00:00 run=7ccd989414b2 batch=266 files=18 read=1542 inserted=1527 ignored=7 quarantined=8 minutes=31 took=1.40s committed
+2026-12-22T01:29:36.533+00:00 run=7ccd989414b2 batch=267 files=20 read=1615 inserted=1597 ignored=11 quarantined=7 minutes=28 took=1.34s committed
+2026-12-22T01:29:41.734+00:00 run=7ccd989414b2 batch=268 files=22 read=1612 inserted=1599 ignored=3 quarantined=10 minutes=27 took=1.52s committed
+2026-12-22T01:29:46.966+00:00 run=7ccd989414b2 batch=269 files=21 read=1604 inserted=1583 ignored=15 quarantined=6 minutes=25 took=1.73s committed
+2026-12-22T01:29:51.582+00:00 run=7ccd989414b2 batch=270 files=19 read=1575 inserted=1560 ignored=2 quarantined=13 minutes=29 took=1.42s committed
+2026-12-22T01:29:56.815+00:00 run=7ccd989414b2 batch=271 files=22 read=1642 inserted=1622 ignored=11 quarantined=9 minutes=29 took=1.63s committed
+2026-12-22T01:30:01.674+00:00 run=7ccd989414b2 batch=272 files=18 read=1557 inserted=1540 ignored=9 quarantined=8 minutes=23 took=1.47s committed
+2026-12-22T01:30:06.660+00:00 run=7ccd989414b2 batch=273 files=20 read=1634 inserted=1605 ignored=14 quarantined=15 minutes=29 took=1.44s committed
+2026-12-22T01:30:11.508+00:00 run=7ccd989414b2 batch=274 files=23 read=1604 inserted=1592 ignored=6 quarantined=6 minutes=27 took=1.33s committed
+2026-12-22T01:30:16.862+00:00 run=7ccd989414b2 batch=275 files=21 read=1569 inserted=1541 ignored=15 quarantined=13 minutes=28 took=1.66s committed
+2026-12-22T01:30:21.596+00:00 run=7ccd989414b2 batch=276 files=20 read=1620 inserted=1598 ignored=10 quarantined=12 minutes=27 took=1.44s committed
+2026-12-22T01:30:26.689+00:00 run=7ccd989414b2 batch=277 files=22 read=1648 inserted=1631 ignored=10 quarantined=7 minutes=27 took=1.52s committed
+2026-12-22T01:30:31.857+00:00 run=7ccd989414b2 batch=278 files=19 read=1519 inserted=1506 ignored=8 quarantined=5 minutes=26 took=1.61s committed
+2026-12-22T01:30:36.804+00:00 run=7ccd989414b2 batch=279 files=22 read=1655 inserted=1645 ignored=0 quarantined=10 minutes=29 took=1.62s committed
+2026-12-22T01:30:41.647+00:00 run=7ccd989414b2 batch=280 files=16 read=1611 inserted=1589 ignored=16 quarantined=6 minutes=26 took=1.47s committed
+2026-12-22T01:30:46.506+00:00 run=7ccd989414b2 batch=281 files=18 read=1538 inserted=1517 ignored=9 quarantined=12 minutes=24 took=1.34s committed
+2026-12-22T01:30:51.671+00:00 run=7ccd989414b2 batch=282 files=19 read=1609 inserted=1595 ignored=11 quarantined=3 minutes=28 took=1.51s committed
+2026-12-22T01:30:56.971+00:00 run=7ccd989414b2 batch=283 files=20 read=1593 inserted=1576 ignored=8 quarantined=9 minutes=27 took=1.79s committed
+2026-12-22T01:31:01.730+00:00 run=7ccd989414b2 batch=284 files=20 read=1670 inserted=1645 ignored=12 quarantined=13 minutes=24 took=1.55s committed
+2026-12-22T01:31:07.006+00:00 run=7ccd989414b2 batch=285 files=19 read=1619 inserted=1605 ignored=4 quarantined=10 minutes=26 took=1.80s committed
+2026-12-22T01:31:11.613+00:00 run=7ccd989414b2 batch=286 files=19 read=1572 inserted=1548 ignored=13 quarantined=11 minutes=22 took=1.42s committed
+2026-12-22T01:31:16.663+00:00 run=7ccd989414b2 batch=287 files=19 read=1553 inserted=1541 ignored=4 quarantined=8 minutes=27 took=1.46s committed
+2026-12-22T01:31:21.702+00:00 run=7ccd989414b2 batch=288 files=22 read=1620 inserted=1598 ignored=20 quarantined=2 minutes=29 took=1.51s committed
+2026-12-22T01:31:27.067+00:00 run=7ccd989414b2 batch=289 files=18 read=1578 inserted=1563 ignored=5 quarantined=10 minutes=28 took=1.83s committed
+2026-12-22T01:31:31.733+00:00 run=7ccd989414b2 batch=290 files=23 read=1638 inserted=1612 ignored=21 quarantined=5 minutes=30 took=1.53s committed
+2026-12-22T01:31:37.366+00:00 run=7ccd989414b2 batch=291 files=18 read=1549 inserted=1536 ignored=8 quarantined=5 minutes=32 took=2.02s committed
+2026-12-22T01:31:41.814+00:00 run=7ccd989414b2 batch=292 files=23 read=1628 inserted=1605 ignored=16 quarantined=7 minutes=25 took=1.49s committed
+2026-12-22T01:31:50.222+00:00 run=7ccd989414b2 batch=293 files=20 read=1584 inserted=1553 ignored=21 quarantined=10 minutes=26 took=4.79s committed
+26/12/22 01:31:50 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5306 milliseconds
+2026-12-22T01:31:52.932+00:00 run=7ccd989414b2 batch=294 files=20 read=1727 inserted=1702 ignored=17 quarantined=8 minutes=27 took=2.19s committed
+2026-12-22T01:31:57.865+00:00 run=7ccd989414b2 batch=295 files=18 read=1492 inserted=1477 ignored=8 quarantined=7 minutes=28 took=2.65s committed
+2026-12-22T01:32:02.350+00:00 run=7ccd989414b2 batch=296 files=21 read=1637 inserted=1625 ignored=9 quarantined=3 minutes=25 took=2.16s committed
+2026-12-22T01:32:06.934+00:00 run=7ccd989414b2 batch=297 files=19 read=1637 inserted=1613 ignored=13 quarantined=11 minutes=28 took=1.69s committed
+2026-12-22T01:32:11.693+00:00 run=7ccd989414b2 batch=298 files=19 read=1538 inserted=1513 ignored=20 quarantined=5 minutes=31 took=1.50s committed
+2026-12-22T01:32:17.087+00:00 run=7ccd989414b2 batch=299 files=21 read=1591 inserted=1561 ignored=17 quarantined=13 minutes=29 took=1.78s committed
+2026-12-22T01:32:22.049+00:00 run=7ccd989414b2 batch=300 files=31 read=2423 inserted=2396 ignored=17 quarantined=10 minutes=32 took=1.84s committed
+2026-12-22T01:32:28.162+00:00 run=7ccd989414b2 batch=301 files=39 read=3182 inserted=3152 ignored=26 quarantined=4 minutes=34 took=1.89s committed
+2026-12-22T01:32:32.530+00:00 run=7ccd989414b2 batch=302 files=41 read=3198 inserted=3145 ignored=39 quarantined=14 minutes=33 took=1.71s committed
+2026-12-22T01:32:37.426+00:00 run=7ccd989414b2 batch=303 files=40 read=3188 inserted=3155 ignored=26 quarantined=7 minutes=31 took=1.71s committed
+2026-12-22T01:32:42.242+00:00 run=7ccd989414b2 batch=304 files=45 read=3207 inserted=3147 ignored=52 quarantined=8 minutes=31 took=1.67s committed
+2026-12-22T01:32:47.531+00:00 run=7ccd989414b2 batch=305 files=40 read=3202 inserted=3151 ignored=39 quarantined=12 minutes=33 took=1.80s committed
+2026-12-22T01:32:52.275+00:00 run=7ccd989414b2 batch=306 files=39 read=3190 inserted=3150 ignored=32 quarantined=8 minutes=34 took=1.72s committed
+2026-12-22T01:32:57.335+00:00 run=7ccd989414b2 batch=307 files=38 read=3200 inserted=3158 ignored=30 quarantined=12 minutes=35 took=1.78s committed
+2026-12-22T01:33:02.662+00:00 run=7ccd989414b2 batch=308 files=41 read=3237 inserted=3201 ignored=26 quarantined=10 minutes=33 took=1.97s committed
+2026-12-22T01:33:07.825+00:00 run=7ccd989414b2 batch=309 files=41 read=3239 inserted=3207 ignored=25 quarantined=7 minutes=39 took=1.93s committed
+2026-12-22T01:33:12.776+00:00 run=7ccd989414b2 batch=310 files=41 read=3200 inserted=3150 ignored=45 quarantined=5 minutes=38 took=1.84s committed
+2026-12-22T01:33:17.322+00:00 run=7ccd989414b2 batch=311 files=38 read=3164 inserted=3126 ignored=29 quarantined=9 minutes=34 took=1.66s committed
+2026-12-22T01:33:22.511+00:00 run=7ccd989414b2 batch=312 files=39 read=3156 inserted=3117 ignored=32 quarantined=7 minutes=36 took=1.73s committed
+2026-12-22T01:33:27.698+00:00 run=7ccd989414b2 batch=313 files=36 read=3230 inserted=3199 ignored=26 quarantined=5 minutes=37 took=2.10s committed
+2026-12-22T01:33:32.961+00:00 run=7ccd989414b2 batch=314 files=43 read=3205 inserted=3169 ignored=27 quarantined=9 minutes=34 took=2.12s committed
+2026-12-22T01:33:37.856+00:00 run=7ccd989414b2 batch=315 files=41 read=3208 inserted=3170 ignored=31 quarantined=7 minutes=35 took=2.13s committed
+2026-12-22T01:33:43.280+00:00 run=7ccd989414b2 batch=316 files=38 read=3172 inserted=3134 ignored=28 quarantined=10 minutes=36 took=2.59s committed
+2026-12-22T01:33:47.639+00:00 run=7ccd989414b2 batch=317 files=43 read=3183 inserted=3147 ignored=28 quarantined=8 minutes=33 took=1.82s committed
+2026-12-22T01:33:53.101+00:00 run=7ccd989414b2 batch=318 files=43 read=3251 inserted=3196 ignored=39 quarantined=16 minutes=33 took=2.28s committed
+2026-12-22T01:33:57.911+00:00 run=7ccd989414b2 batch=319 files=40 read=3171 inserted=3153 ignored=14 quarantined=4 minutes=34 took=2.13s committed
+2026-12-22T01:34:02.548+00:00 run=7ccd989414b2 batch=320 files=36 read=3258 inserted=3214 ignored=32 quarantined=12 minutes=30 took=1.89s committed
+2026-12-22T01:34:08.068+00:00 run=7ccd989414b2 batch=321 files=40 read=3195 inserted=3167 ignored=22 quarantined=6 minutes=36 took=1.96s committed
+2026-12-22T01:34:12.242+00:00 run=7ccd989414b2 batch=322 files=37 read=3187 inserted=3146 ignored=23 quarantined=18 minutes=32 took=1.63s committed
+2026-12-22T01:34:17.361+00:00 run=7ccd989414b2 batch=323 files=39 read=3147 inserted=3107 ignored=34 quarantined=6 minutes=30 took=1.80s committed
+2026-12-22T01:34:22.606+00:00 run=7ccd989414b2 batch=324 files=41 read=3250 inserted=3213 ignored=33 quarantined=4 minutes=39 took=1.90s committed
+2026-12-22T01:34:27.874+00:00 run=7ccd989414b2 batch=325 files=40 read=3179 inserted=3143 ignored=31 quarantined=5 minutes=38 took=2.24s committed
+2026-12-22T01:34:32.350+00:00 run=7ccd989414b2 batch=326 files=42 read=3237 inserted=3195 ignored=35 quarantined=7 minutes=37 took=1.70s committed
+2026-12-22T01:34:37.709+00:00 run=7ccd989414b2 batch=327 files=39 read=3155 inserted=3101 ignored=49 quarantined=5 minutes=33 took=2.12s committed
+2026-12-22T01:34:42.807+00:00 run=7ccd989414b2 batch=328 files=38 read=3193 inserted=3169 ignored=20 quarantined=4 minutes=33 took=1.75s committed
+2026-12-22T01:34:47.350+00:00 run=7ccd989414b2 batch=329 files=40 read=3206 inserted=3151 ignored=44 quarantined=11 minutes=37 took=1.72s committed
+2026-12-22T01:34:52.514+00:00 run=7ccd989414b2 batch=330 files=41 read=3199 inserted=3152 ignored=38 quarantined=9 minutes=35 took=1.76s committed
+2026-12-22T01:34:57.278+00:00 run=7ccd989414b2 batch=331 files=40 read=3229 inserted=3194 ignored=13 quarantined=22 minutes=39 took=1.59s committed
+2026-12-22T01:35:02.332+00:00 run=7ccd989414b2 batch=332 files=41 read=3176 inserted=3129 ignored=28 quarantined=19 minutes=32 took=1.77s committed
+2026-12-22T01:35:07.456+00:00 run=7ccd989414b2 batch=333 files=38 read=3227 inserted=3204 ignored=8 quarantined=15 minutes=37 took=1.87s committed
+2026-12-22T01:35:12.982+00:00 run=7ccd989414b2 batch=334 files=38 read=3191 inserted=3160 ignored=16 quarantined=15 minutes=32 took=2.03s committed
+2026-12-22T01:35:17.501+00:00 run=7ccd989414b2 batch=335 files=36 read=3188 inserted=3158 ignored=14 quarantined=16 minutes=34 took=1.96s committed
+2026-12-22T01:35:21.746+00:00 run=7ccd989414b2 batch=336 files=13 read=1212 inserted=1201 ignored=6 quarantined=5 minutes=27 took=1.47s committed

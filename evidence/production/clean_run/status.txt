@@ -1,0 +1,11 @@
+job         : running (pid 67)
+checkpoint  : planned batch 255, finished batch 255  -> nothing pending
+freshness   : newest file events_000601_20261222T032427.csv landed 43s ago; last commit 38s ago; 600 files in folder
+recent batches (batch | files | rows read | inserted | ignored | quarantined | landed-to-queryable s):
+  255 | 6 | 423 | 0 | 423 | 0 | 6.5
+  254 | 12 | 1004 | 0 | 1004 | 0 | 6.2
+  253 | 13 | 1135 | 0 | 1135 | 0 | 6.4
+  252 | 12 | 793 | 0 | 793 | 0 | 6.2
+  251 | 13 | 1019 | 0 | 1019 | 0 | 6.5
+batches in ledger: 256
+VERDICT: HEALTHY

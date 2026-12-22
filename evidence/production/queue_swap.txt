@@ -1,0 +1,35 @@
+QUEUE SWAP (stretch): the same job reading a topic. Scratch database kloudkart_kafka; feed = the 60-file development feed (4,718 rows) published to topic shopper-events (3 partitions). 2026-12-22T02:10:37Z
+== folder run vs topic run, table fingerprints (raw / quarantine / scoreboard)
+kafka:
+raw_events 4668 6c613dddb0bef84486a290cc20d06e8b
+quarantine_events 24 d1ca214b21042adaf9b0550a48fc0406
+scoreboard 105 c5b52bbf4b6bf1f72d0432054f695918
+folder:
+raw_events 4668 6c613dddb0bef84486a290cc20d06e8b
+quarantine_events 24 d1ca214b21042adaf9b0550a48fc0406
+scoreboard 105 c5b52bbf4b6bf1f72d0432054f695918
+IDENTICAL
+== replay the re-upload incident onto the topic (generator --replay --sink kafka)
+re-uploading 30 file(s) that already landed once
+  events_000061_20261221T210442.csv  ->  topic shopper-events (50 messages)
+2026-12-22T02:10:07.471+00:00 run=5d8203266c87 batch=0 files=60 read=4718 inserted=4668 ignored=26 quarantined=24 minutes=45 took=26.43s committed
+2026-12-22T02:10:51.517+00:00 run=5d8203266c87 batch=1 files=3 read=310 inserted=0 ignored=310 quarantined=0 minutes=16 took=6.28s committed
+2026-12-22T02:10:56.167+00:00 run=5d8203266c87 batch=2 files=14 read=1017 inserted=0 ignored=1017 quarantined=0 minutes=23 took=4.39s committed
+2026-12-22T02:11:00.316+00:00 run=5d8203266c87 batch=3 files=10 read=771 inserted=0 ignored=771 quarantined=0 minutes=19 took=3.97s committed
+2026-12-22T02:11:03.168+00:00 run=5d8203266c87 batch=4 files=3 read=193 inserted=0 ignored=193 quarantined=0 minutes=8 took=2.69s committed
+== fingerprints after the replay:
+raw_events 4668 6c613dddb0bef84486a290cc20d06e8b
+quarantine_events 24 d1ca214b21042adaf9b0550a48fc0406
+scoreboard 105 c5b52bbf4b6bf1f72d0432054f695918
+UNCHANGED by the replay
+== where the position is recorded: broker consumer groups vs the job's own checkpoint
+consumer groups on the broker:
+BROKER  GROUP
+checkpoint offsets file (batch 1):
+{"shopper-events":{"0":1753,"1":1670,"2":1605}}
+== the checkpoint is lost: stop the job, move it aside, restart. The job has no memory, so it starts from the earliest message still on the topic
+2026-12-22T02:12:11.498+00:00 run=1d0e725b249c batch=0 files=60 read=7009 inserted=0 ignored=7009 quarantined=0 minutes=45 took=20.05s committed
+raw_events 4668 6c613dddb0bef84486a290cc20d06e8b
+quarantine_events 24 d1ca214b21042adaf9b0550a48fc0406
+scoreboard 105 c5b52bbf4b6bf1f72d0432054f695918
+UNCHANGED: the whole topic (7,009 messages) was read again and nothing was added

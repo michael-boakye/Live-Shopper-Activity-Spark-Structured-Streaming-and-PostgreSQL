@@ -1,0 +1,10 @@
+PASS  files in manifest == files in landing folder  [399 vs 399]
+PASS  rows in landing folder == rows in manifest  [31538 vs 31538]
+PASS  rows job read == rows in feed  [31538 vs 31538]
+PASS  read == inserted + ignored + quarantined (every batch)  [31538 = 31129 + 230 + 179; bad batches 0]
+PASS  raw_events rows == sum inserted  [31129 vs 31129]
+PASS  quarantine rows == sum quarantined  [179 vs 179]
+PASS  scoreboard events == raw_events rows  [31129 vs 31129]
+PASS  scoreboard revenue == raw purchase revenue  [1896651.70 vs 1896651.70]
+batches=196 files_in_ledger=399
+latency per batch (oldest file in batch -> committed): n=196 p50=7.4s p95=15.0s worst=20.0s batches_over_30s=0

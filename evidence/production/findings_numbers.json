@@ -1,0 +1,123 @@
+{
+  "files": 399,
+  "rows_in_feed": 31538,
+  "headerless_files": 9,
+  "files_with_extra_column": 6,
+  "rows_with_13_fields": 477,
+  "rows_rejected_by_reason_from_files": {
+    "short_row": 78,
+    "purchase_bad_price": 6,
+    "bad_event_time": 89,
+    "purchase_bad_quantity": 8
+  },
+  "event_type_spellings": {
+    "view": {
+      "product_view": 4483,
+      "view": 13081,
+      "PAGE_VIEW": 4436,
+      "View": 4463
+    },
+    "add_to_cart": {
+      "AddToCart": 804,
+      "cart_add": 875,
+      "add_to_cart": 2425
+    },
+    "purchase": {
+      "PURCHASE": 153,
+      "purchase": 468,
+      "Purchase": 141,
+      "checkout": 131
+    }
+  },
+  "timestamp_formats": {
+    "space (no offset)": 25113,
+    "epoch": 1721,
+    "ISO with offset": 4073,
+    "dd/mm/yyyy hh:mm": 515,
+    "blank": 19,
+    "other": 19
+  },
+  "quantity_not_positive": {
+    "view:negative": 103,
+    "view:zero": 42,
+    "add_to_cart:negative": 14,
+    "purchase:negative": 7,
+    "add_to_cart:zero": 8,
+    "purchase:zero": 1
+  },
+  "category_variants": {
+    "fashion": 32,
+    "phones & accessories": 37,
+    "Phones and accessories": 33,
+    "PHONES AND ACCESSORIES": 26
+  },
+  "currency": {
+    "GHS": 31096,
+    "GHp": 364
+  },
+  "blank_customer_by_type_from_files": {
+    "view": 11170,
+    "add_to_cart": 1754,
+    "purchase": 374
+  },
+  "city_variants_with_suffix": {
+    "Accra, Greater Accra": 13,
+    "Sunyani, Greater Accra": 5,
+    "Tema, Greater Accra": 12,
+    "Ho, Greater Accra": 7,
+    "Lagos, Greater Accra": 8,
+    "Kumasi, Greater Accra": 5,
+    "Cape Coast, Greater Accra": 7,
+    "Takoradi, Greater Accra": 10,
+    "Tamale, Greater Accra": 5
+  },
+  "accepted_distinct": 31129,
+  "exact_duplicate_lines": 224,
+  "exact_duplicate_purchases": 9,
+  "exact_duplicate_purchase_revenue_ghs": "7418.07",
+  "purchase_rows_distinct": 868,
+  "purchase_revenue_ghs_from_files": "1896651.70",
+  "ghp_purchases": 11,
+  "ghp_purchase_revenue_ghs": "32616.45",
+  "ghp_revenue_if_uncaught_ghs": "3261645.00",
+  "ghp_overstatement_ghs": "3229028.55",
+  "purchases_with_non_exact_spelling": 412,
+  "purchases_with_non_exact_spelling_revenue_ghs": "879029.50",
+  "checkout_purchases": 124,
+  "checkout_revenue_ghs": "213902.60",
+  "colliding_ids_from_files": 101,
+  "purchase_rows_on_colliding_ids": 3,
+  "revenue_on_colliding_ids_ghs": "9079.64",
+  "purchases_rejected": {
+    "purchase_bad_price": 6,
+    "bad_event_time": 2,
+    "purchase_bad_quantity": 8
+  },
+  "database": {
+    "raw_rows": 31129,
+    "purchase_rows": 868,
+    "purchase_revenue_ghs": "1896651.70",
+    "quarantine_rows": 179,
+    "quarantine_by_reason": {
+      "bad_event_time": "89",
+      "short_row": "78",
+      "purchase_bad_quantity": "6",
+      "purchase_bad_price": "6"
+    },
+    "colliding_event_ids": 101,
+    "late_rows_over_30min": 128,
+    "late_purchases_over_30min": "3|4987.70",
+    "latest_lateness_hours": "30",
+    "future_dated_rows": 0,
+    "ghp_rows_in_db": 362,
+    "cities": "Accra|6180; Cape Coast|3233; Ho|3179; Lagos|3164; Kumasi|3145; Tema|3140; Sunyani|3051; Takoradi|3029; Tamale|3008",
+    "customers_blank_by_type": "add_to_cart|1736|4064; purchase|363|868; view|11058|26197"
+  },
+  "cross_check": {
+    "purchase_revenue_files": "1896651.70",
+    "purchase_revenue_db": "1896651.70",
+    "purchase_rows_files": 868,
+    "purchase_rows_db": 868,
+    "match": true
+  }
+}

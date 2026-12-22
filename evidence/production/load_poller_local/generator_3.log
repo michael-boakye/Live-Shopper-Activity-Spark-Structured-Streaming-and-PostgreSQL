@@ -1,0 +1,39 @@
+cohort   : cohort_1
+landing  : /tmp/lpc/3/l
+duration : 3 min, paced to ~640 events/s
+Ctrl-C to stop.
+
+  50 batches, 3992 rows, 640 events/s so far
+  100 batches, 7896 rows, 640 events/s so far
+  150 batches, 11858 rows, 640 events/s so far
+  200 batches, 15639 rows, 640 events/s so far
+  250 batches, 19498 rows, 640 events/s so far
+  300 batches, 23766 rows, 640 events/s so far
+  350 batches, 27712 rows, 640 events/s so far
+  400 batches, 31657 rows, 640 events/s so far
+  450 batches, 35615 rows, 640 events/s so far
+  500 batches, 39710 rows, 640 events/s so far
+  550 batches, 44116 rows, 640 events/s so far
+  600 batches, 47910 rows, 640 events/s so far
+  650 batches, 51853 rows, 640 events/s so far
+  700 batches, 55725 rows, 640 events/s so far
+  750 batches, 59504 rows, 640 events/s so far
+  800 batches, 63369 rows, 640 events/s so far
+  850 batches, 67878 rows, 640 events/s so far
+  900 batches, 72088 rows, 640 events/s so far
+  950 batches, 76151 rows, 640 events/s so far
+  1000 batches, 80179 rows, 640 events/s so far
+  1050 batches, 83947 rows, 640 events/s so far
+  1100 batches, 87998 rows, 640 events/s so far
+  1150 batches, 92119 rows, 640 events/s so far
+  1200 batches, 95980 rows, 640 events/s so far
+  1250 batches, 100069 rows, 640 events/s so far
+  1300 batches, 103883 rows, 640 events/s so far
+  1350 batches, 108159 rows, 640 events/s so far
+  1400 batches, 112395 rows, 640 events/s so far
+
+achieved 640 events/s against a target of 640, over 180.1s. Well short of the target means the generator itself is the bottleneck.
+
+1431 file(s), 115263 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+truth manifest -> /tmp/lpc/3/truth.json

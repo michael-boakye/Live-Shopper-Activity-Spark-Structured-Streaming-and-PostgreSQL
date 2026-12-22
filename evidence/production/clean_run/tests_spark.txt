@@ -1,0 +1,13 @@
+test_every_spelling_maps_to_a_type (__main__.SparkParser) ... ok
+test_every_time_format_is_the_same_instant (__main__.SparkParser) ... ok
+test_header_and_blank_lines_are_not_data (__main__.SparkParser) ... ok
+test_impossible_times_are_set_aside (__main__.SparkParser) ... ok
+test_late_data_limit (__main__.SparkParser) ... ok
+test_parity_with_the_plain_python_rules (__main__.SparkParser)
+test_prices (__main__.SparkParser) ... ok
+test_quantities (__main__.SparkParser) ... ok
+test_shape (__main__.SparkParser) ... ok
+test_spelling_does_not_change_the_hash_but_content_does (__main__.SparkParser) ... ok
+test_unknown_type_and_category_are_set_aside (__main__.SparkParser) ... ok
+Ran 11 tests in 19.380s
+OK

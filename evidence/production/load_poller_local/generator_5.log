@@ -1,0 +1,79 @@
+2,560 events/s so far
+  2100 batches, 169468 rows, 2,560 events/s so far
+  2150 batches, 173503 rows, 2,560 events/s so far
+  2200 batches, 177575 rows, 2,560 events/s so far
+  2250 batches, 181604 rows, 2,560 events/s so far
+  2300 batches, 185841 rows, 2,560 events/s so far
+  2350 batches, 190201 rows, 2,560 events/s so far
+  2400 batches, 194095 rows, 2,560 events/s so far
+  2450 batches, 198074 rows, 2,560 events/s so far
+  2500 batches, 202238 rows, 2,560 events/s so far
+  2550 batches, 206228 rows, 2,560 events/s so far
+  2600 batches, 210084 rows, 2,560 events/s so far
+  2650 batches, 214335 rows, 2,560 events/s so far
+  2700 batches, 218506 rows, 2,560 events/s so far
+  2750 batches, 222632 rows, 2,560 events/s so far
+  2800 batches, 226567 rows, 2,560 events/s so far
+  2850 batches, 230567 rows, 2,560 events/s so far
+  2900 batches, 234456 rows, 2,560 events/s so far
+  2950 batches, 238275 rows, 2,560 events/s so far
+  3000 batches, 242318 rows, 2,560 events/s so far
+  3050 batches, 246637 rows, 2,560 events/s so far
+  3100 batches, 250618 rows, 2,560 events/s so far
+  3150 batches, 254590 rows, 2,560 events/s so far
+  3200 batches, 258642 rows, 2,560 events/s so far
+  3250 batches, 262570 rows, 2,560 events/s so far
+  3300 batches, 266612 rows, 2,560 events/s so far
+  3350 batches, 270624 rows, 2,560 events/s so far
+  3400 batches, 274392 rows, 2,560 events/s so far
+  3450 batches, 278419 rows, 2,560 events/s so far
+  3500 batches, 282590 rows, 2,560 events/s so far
+  3550 batches, 286587 rows, 2,560 events/s so far
+  3600 batches, 290779 rows, 2,560 events/s so far
+  3650 batches, 294693 rows, 2,560 events/s so far
+  3700 batches, 298725 rows, 2,560 events/s so far
+  3750 batches, 302761 rows, 2,560 events/s so far
+  3800 batches, 306591 rows, 2,560 events/s so far
+  3850 batches, 310882 rows, 2,560 events/s so far
+  3900 batches, 314830 rows, 2,560 events/s so far
+  3950 batches, 319005 rows, 2,560 events/s so far
+  4000 batches, 323013 rows, 2,560 events/s so far
+  4050 batches, 327367 rows, 2,560 events/s so far
+  4100 batches, 331569 rows, 2,560 events/s so far
+  4150 batches, 335789 rows, 2,560 events/s so far
+  4200 batches, 340069 rows, 2,560 events/s so far
+  4250 batches, 344189 rows, 2,560 events/s so far
+  4300 batches, 348075 rows, 2,560 events/s so far
+  4350 batches, 352007 rows, 2,560 events/s so far
+  4400 batches, 355792 rows, 2,560 events/s so far
+  4450 batches, 359994 rows, 2,560 events/s so far
+  4500 batches, 364064 rows, 2,560 events/s so far
+  4550 batches, 368066 rows, 2,560 events/s so far
+  4600 batches, 372064 rows, 2,560 events/s so far
+  4650 batches, 376227 rows, 2,560 events/s so far
+  4700 batches, 380206 rows, 2,560 events/s so far
+  4750 batches, 384408 rows, 2,560 events/s so far
+  4800 batches, 388168 rows, 2,560 events/s so far
+  4850 batches, 392409 rows, 2,560 events/s so far
+  4900 batches, 396587 rows, 2,560 events/s so far
+  4950 batches, 400605 rows, 2,560 events/s so far
+  5000 batches, 404568 rows, 2,560 events/s so far
+  5050 batches, 408681 rows, 2,560 events/s so far
+  5100 batches, 412676 rows, 2,560 events/s so far
+  5150 batches, 416682 rows, 2,560 events/s so far
+  5200 batches, 421026 rows, 2,560 events/s so far
+  5250 batches, 424954 rows, 2,560 events/s so far
+  5300 batches, 428922 rows, 2,560 events/s so far
+  5350 batches, 432849 rows, 2,560 events/s so far
+  5400 batches, 436876 rows, 2,560 events/s so far
+  5450 batches, 440931 rows, 2,560 events/s so far
+  5500 batches, 445014 rows, 2,560 events/s so far
+  5550 batches, 449115 rows, 2,560 events/s so far
+  5600 batches, 453161 rows, 2,560 events/s so far
+  5650 batches, 457262 rows, 2,560 events/s so far
+
+achieved 2,560 events/s against a target of 2560, over 180.0s. Well short of the target means the generator itself is the bottleneck.
+
+5696 file(s), 460856 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+truth manifest -> /tmp/lpc/5/truth.json
