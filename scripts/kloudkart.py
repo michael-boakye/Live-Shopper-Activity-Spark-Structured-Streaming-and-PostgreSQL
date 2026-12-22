@@ -6,10 +6,11 @@ one the database container already holds.
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 
-DB_CONTAINER = "kloudkart_analytics"   # fixed by container_name in docker-compose.yml
+DB_CONTAINER = os.environ.get("KLOUDKART_DB_CONTAINER", "kloudkart_analytics")   # container_name in docker-compose.yml
 SPARK_SERVICE = "spark"                # the compose service; its container name depends on the folder name
 
 
@@ -17,9 +18,10 @@ class ProjectError(RuntimeError):
     """The environment is not as a script needs it: Docker is down, a container is missing, a command failed."""
 
 
-def run(*command: str, timeout: float | None = None) -> str:
-    """Run a command and return its standard output without the trailing newline; raise ProjectError if it fails."""
-    result = subprocess.run(list(command), capture_output=True, text=True, timeout=timeout)
+def run(*command: str, timeout: float | None = None, stdin: str | None = None) -> str:
+    """Run a command (optionally feeding it `stdin`) and return its standard output without the trailing
+    newline; raise ProjectError if it fails."""
+    result = subprocess.run(list(command), capture_output=True, text=True, timeout=timeout, input=stdin)
     if result.returncode:
         detail = (result.stderr or result.stdout).strip()[:400]
         raise ProjectError(f"`{' '.join(command[:4])}` failed with exit code {result.returncode}: {detail}")
@@ -41,12 +43,16 @@ def spark_container() -> str:
 
 
 def psql(sql: str, database: str | None = None) -> str:
-    """Run one SQL statement in the database container: one line per row, columns joined by '|'.
+    """Run SQL in the database container: one line per row, columns joined by '|'.
 
+    The SQL goes in on standard input, so it can hold several statements and needs no quoting.
     database=None means the production database; a name selects another one on the same server."""
-    return run("docker", "exec", DB_CONTAINER, "sh", "-c",
-               'psql -U "$POSTGRES_USER" -d "${1:-$POSTGRES_DB}" -At -F "|" -c "$0"', sql,
-               *([database] if database else []))
+    command = ["docker", "exec", "-i"]
+    if database:
+        command += ["-e", f"KLOUDKART_DATABASE={database}"]
+    command += [DB_CONTAINER, "sh", "-c",
+                'psql -U "$POSTGRES_USER" -d "${KLOUDKART_DATABASE:-$POSTGRES_DB}" -v ON_ERROR_STOP=1 -q -At -F "|"']
+    return run(*command, stdin=sql)
 
 
 def run_main(main) -> None:
