@@ -279,17 +279,3 @@ documents that describe them, and the evidence comes last.
 16. `28972e8` docs: add README with results, decisions and evidence index
 17. `c592182` docs: add evidence from the production runs
 18. `20483f3` docs: add drill rehearsal and scratch-run evidence
-
-## What is not done, and what is not proven
-
-- **The two instructor drills have not happened.** Drill 1 was rehearsed by the author on the real
-  stack with a live feed and a real `kill -9`: [postmortem.md](postmortem.md) describes it, and says it is a rehearsal;
-  the logs are in `evidence/rehearsal/drill1/`. It passed all 9 reconciliation checks and found one runbook gap
-  (fixed). Drill 2 was rehearsed on a scratch database only. Both are labelled as rehearsals, never as drills,
-  and the post-mortem is to be replaced by one from the instructor's drill. After ADR-004 the runbook's commands for
-  reading the checkpoint and log changed; each new form was tried once.
-- **Nothing has been checked against Finance.** No Finance figure was supplied (`data_findings.md`,
-  "Could not verify"), and nobody but the author has followed the runbook.
-- **A full day of files was not tested** (the longest run held about 3,000; a day is about 29,000), and
-  each load figure is one run, not a repeat.
-- **The queue stretch has no latency measurement** and no kill drill (ADR-007).
