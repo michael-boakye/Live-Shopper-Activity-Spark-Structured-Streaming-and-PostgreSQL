@@ -5,15 +5,14 @@ compared on real data by the parity check recorded in ADR-003. Run from the proj
 folder:  python -m unittest discover -s tests -v
 """
 import csv
-import sys
-import types
 import unittest
 from datetime import datetime, timezone
 from decimal import Decimal
-from pathlib import Path
 
-sys.modules.setdefault("psycopg", types.ModuleType("psycopg"))     # the module imports it; clean() does not use it
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import support
+
+support.stub_psycopg()
+support.add_jobs_to_path()
 import baseline_poller as bp  # noqa: E402
 
 LANDED = datetime(2026, 12, 21, 21, 5, 0, tzinfo=timezone.utc)

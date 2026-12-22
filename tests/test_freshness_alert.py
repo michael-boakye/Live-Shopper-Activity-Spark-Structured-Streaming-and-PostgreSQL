@@ -7,13 +7,14 @@ import contextlib
 import dataclasses
 import io
 import os
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import support
+
+support.add_jobs_to_path()
 import freshness_alert as alert  # noqa: E402
 
 

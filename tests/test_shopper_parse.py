@@ -8,7 +8,6 @@ test feeds the same lines to both implementations and requires the same decision
 same cleaned values, so a rule changed in one place and not the other fails here.
 """
 import csv
-import sys
 import unittest
 from datetime import datetime, timezone
 from decimal import Decimal
@@ -18,7 +17,9 @@ try:
 except ImportError:
     raise unittest.SkipTest("needs Spark: run this file inside the container (see the module docstring)")
 
-sys.path.insert(0, "/opt/kloudkart/jobs")
+import support
+
+support.add_jobs_to_path()
 
 import baseline_poller as bp  # noqa: E402
 import shopper_parse as sp  # noqa: E402
