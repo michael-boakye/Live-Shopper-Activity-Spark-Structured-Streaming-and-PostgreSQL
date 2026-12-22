@@ -1,0 +1,9 @@
+batches around the incident: batch | files | rows read | inserted | ignored | quarantined | committed_at | landed-to-queryable s
+17|2|145|144|0|1|08:30:57|5.6
+18|1|71|71|0|0|08:31:01|4.0
+19|2|141|141|0|0|08:32:22|81.7
+20|26|2012|1996|4|12|08:32:28|81.8
+21|2|231|227|3|1|08:32:31|6.6
+duplicates in raw_events by (event_id,row_hash): 0
+batch ids present in the ledger more than once: 0
+worst landed-to-queryable over the whole run (s): 81.8

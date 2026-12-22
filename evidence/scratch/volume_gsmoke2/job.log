@@ -1,0 +1,62 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+2026-12-22T03:35:13.036+00:00 run=fb6852ac11e0 schema ready
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/22 03:35:13 INFO SparkContext: Running Spark version 4.1.3
+26/12/22 03:35:13 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/22 03:35:13 INFO SparkContext: Java version 17.0.19+10
+26/12/22 03:35:13 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/22 03:35:13 INFO ResourceUtils: ==============================================================
+26/12/22 03:35:13 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/22 03:35:13 INFO ResourceUtils: ==============================================================
+26/12/22 03:35:13 INFO SparkContext: Submitted application: kloudkart-shopper-stream
+26/12/22 03:35:13 INFO SecurityManager: Changing view acls to: spark
+26/12/22 03:35:13 INFO SecurityManager: Changing modify acls to: spark
+26/12/22 03:35:13 INFO SecurityManager: Changing view acls groups to: spark
+26/12/22 03:35:13 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/22 03:35:13 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/22 03:35:14 INFO Utils: Successfully started service 'sparkDriver' on port 35003.
+26/12/22 03:35:14 INFO SparkEnv: Registering MapOutputTracker
+26/12/22 03:35:14 INFO SparkEnv: Registering BlockManagerMaster
+26/12/22 03:35:14 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/22 03:35:14 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/22 03:35:14 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/22 03:35:14 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-57f1b134-ead6-40c8-9852-056bd4f5f72c
+26/12/22 03:35:14 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/22 03:35:14 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/22 03:35:14 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/22 03:35:14 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/22 03:35:14 INFO ResourceProfile: Limiting resource is cpu
+26/12/22 03:35:14 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/22 03:35:14 INFO SecurityManager: Changing view acls to: spark
+26/12/22 03:35:14 INFO SecurityManager: Changing modify acls to: spark
+26/12/22 03:35:14 INFO SecurityManager: Changing view acls groups to: spark
+26/12/22 03:35:14 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/22 03:35:14 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/22 03:35:14 INFO Executor: Starting executor ID driver on host 59ae4b119d7b
+26/12/22 03:35:14 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/22 03:35:14 INFO Executor: Java version 17.0.19+10
+26/12/22 03:35:14 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/22 03:35:14 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@5505525f for default.
+26/12/22 03:35:15 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 45383.
+26/12/22 03:35:15 INFO NettyBlockTransferService: Server created on 59ae4b119d7b:45383
+26/12/22 03:35:15 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/22 03:35:15 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 59ae4b119d7b, 45383, None)
+26/12/22 03:35:15 INFO BlockManagerMasterEndpoint: Registering block manager 59ae4b119d7b:45383 with 1048.8 MiB RAM, BlockManagerId(driver, 59ae4b119d7b, 45383, None)
+26/12/22 03:35:15 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 59ae4b119d7b, 45383, None)
+26/12/22 03:35:15 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 59ae4b119d7b, 45383, None)
+26/12/22 03:35:21 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+2026-12-22T03:35:21.874+00:00 run=fb6852ac11e0 stream started landing=/opt/kloudkart/landing checkpoint=/opt/kloudkart/checkpoints/shopper_stream trigger=5 seconds
+26/12/22 03:35:30 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+2026-12-22T03:35:37.107+00:00 run=fb6852ac11e0 batch=0 files=1 read=106 inserted=106 ignored=0 quarantined=0 minutes=7 took=10.22s committed
+26/12/22 03:35:37 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 12513 milliseconds
+2026-12-22T03:35:41.120+00:00 run=fb6852ac11e0 batch=1 files=4 read=308 inserted=306 ignored=2 quarantined=0 minutes=7 took=3.24s committed
+2026-12-22T03:35:44.305+00:00 run=fb6852ac11e0 batch=2 files=2 read=140 inserted=140 ignored=0 quarantined=0 minutes=6 took=2.91s committed
+2026-12-22T03:35:47.310+00:00 run=fb6852ac11e0 batch=3 files=1 read=83 inserted=79 ignored=3 quarantined=1 minutes=7 took=2.12s committed
+2026-12-22T03:35:52.425+00:00 run=fb6852ac11e0 batch=4 files=1 read=112 inserted=111 ignored=0 quarantined=1 minutes=5 took=2.18s committed
+2026-12-22T03:35:57.301+00:00 run=fb6852ac11e0 batch=5 files=2 read=142 inserted=142 ignored=0 quarantined=0 minutes=5 took=2.14s committed
+2026-12-22T03:36:02.388+00:00 run=fb6852ac11e0 batch=6 files=2 read=93 inserted=91 ignored=0 quarantined=2 minutes=6 took=2.22s committed
+2026-12-22T03:36:07.127+00:00 run=fb6852ac11e0 batch=7 files=1 read=96 inserted=95 ignored=0 quarantined=1 minutes=4 took=1.97s committed
+2026-12-22T03:36:12.215+00:00 run=fb6852ac11e0 batch=8 files=2 read=216 inserted=213 ignored=1 quarantined=2 minutes=11 took=2.07s committed
+2026-12-22T03:36:16.830+00:00 run=fb6852ac11e0 batch=9 files=2 read=184 inserted=184 ignored=0 quarantined=0 minutes=10 took=1.60s committed
+2026-12-22T03:36:21.788+00:00 run=fb6852ac11e0 batch=10 files=1 read=40 inserted=39 ignored=0 quarantined=1 minutes=5 took=1.63s committed
+2026-12-22T03:36:27.120+00:00 run=fb6852ac11e0 batch=11 files=1 read=102 inserted=102 ignored=0 quarantined=0 minutes=4 took=1.97s committed

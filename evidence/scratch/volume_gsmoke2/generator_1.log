@@ -1,0 +1,29 @@
+cohort   : cohort_1
+landing  : /opt/kloudkart/landing
+duration : 1 min, a batch every 3s
+Ctrl-C to stop.
+
+  events_000002_20261222T033523.csv  (106 rows)
+  events_000003_20261222T033526.csv  (95 rows)
+  events_000004_20261222T033529.csv  (62 rows)
+  events_000005_20261222T033532.csv  (81 rows)
+  events_000006_20261222T033535.csv  (70 rows)
+  events_000007_20261222T033538.csv  (87 rows)
+  events_000008_20261222T033541.csv  (53 rows)
+  events_000009_20261222T033544.csv  (83 rows)
+  events_000010_20261222T033547.csv  (112 rows)
+  events_000011_20261222T033550.csv  (102 rows)
+  events_000012_20261222T033553.csv  (40 rows)
+  events_000013_20261222T033556.csv  (46 rows)
+  events_000014_20261222T033559.csv  (47 rows)
+  events_000015_20261222T033602.csv  (96 rows)
+  events_000016_20261222T033605.csv  (112 rows)
+  events_000017_20261222T033608.csv  (104 rows)
+  events_000018_20261222T033611.csv  (118 rows)
+  events_000019_20261222T033614.csv  (66 rows)
+  events_000020_20261222T033617.csv  (40 rows)
+  events_000021_20261222T033620.csv  (102 rows)
+
+20 file(s), 1622 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+truth manifest -> /tmp/truth_1.json

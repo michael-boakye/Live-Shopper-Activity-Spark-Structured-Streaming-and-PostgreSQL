@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-12-22T07:53:11+00:00",
+  "spark_limits": "cpus=2000000000 mem=4294967296",
+  "feed_minutes": 2.0,
+  "files": 40,
+  "rows": 3219,
+  "landed_to_queryable_after_warmup": {
+    "batches": 16,
+    "p50_s": 5.8,
+    "p95_s": 7.0,
+    "worst_s": 7.1,
+    "over_30s": 0
+  },
+  "worst_batch_including_cold_start_s": 17.7,
+  "reconcile_pass": true,
+  "reconcile_after_replay_pass": true,
+  "replay_changed_nothing": true,
+  "alert_messages": 0,
+  "host_tests_ok": true,
+  "spark_tests_ok": true,
+  "healthy_at_end": true
+}

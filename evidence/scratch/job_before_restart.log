@@ -1,0 +1,113 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+2026-12-21T22:07:23.729+00:00 run=9646f6d83014 schema ready
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/21 22:07:23 INFO SparkContext: Running Spark version 4.1.3
+26/12/21 22:07:23 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/21 22:07:23 INFO SparkContext: Java version 17.0.19+10
+26/12/21 22:07:24 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/21 22:07:24 INFO ResourceUtils: ==============================================================
+26/12/21 22:07:24 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/21 22:07:24 INFO ResourceUtils: ==============================================================
+26/12/21 22:07:24 INFO SparkContext: Submitted application: kloudkart-shopper-stream
+26/12/21 22:07:24 INFO SecurityManager: Changing view acls to: spark
+26/12/21 22:07:24 INFO SecurityManager: Changing modify acls to: spark
+26/12/21 22:07:24 INFO SecurityManager: Changing view acls groups to: spark
+26/12/21 22:07:24 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/21 22:07:24 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/21 22:07:24 INFO Utils: Successfully started service 'sparkDriver' on port 37499.
+26/12/21 22:07:24 INFO SparkEnv: Registering MapOutputTracker
+26/12/21 22:07:24 INFO SparkEnv: Registering BlockManagerMaster
+26/12/21 22:07:24 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/21 22:07:24 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/21 22:07:24 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/21 22:07:24 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-18735a79-347d-4c6a-8a5d-7c287a2f0e69
+26/12/21 22:07:24 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/21 22:07:25 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/21 22:07:25 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/21 22:07:25 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/21 22:07:25 INFO ResourceProfile: Limiting resource is cpu
+26/12/21 22:07:25 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/21 22:07:25 INFO SecurityManager: Changing view acls to: spark
+26/12/21 22:07:25 INFO SecurityManager: Changing modify acls to: spark
+26/12/21 22:07:25 INFO SecurityManager: Changing view acls groups to: spark
+26/12/21 22:07:25 INFO SecurityManager: Changing modify acls groups to: spark
+26/12/21 22:07:25 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/21 22:07:25 INFO Executor: Starting executor ID driver on host 75efb7473cdf
+26/12/21 22:07:25 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/21 22:07:25 INFO Executor: Java version 17.0.19+10
+26/12/21 22:07:25 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/21 22:07:25 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@5505525f for default.
+26/12/21 22:07:25 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 35187.
+26/12/21 22:07:25 INFO NettyBlockTransferService: Server created on 75efb7473cdf:35187
+26/12/21 22:07:25 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/21 22:07:25 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 75efb7473cdf, 35187, None)
+26/12/21 22:07:25 INFO BlockManagerMasterEndpoint: Registering block manager 75efb7473cdf:35187 with 1048.8 MiB RAM, BlockManagerId(driver, 75efb7473cdf, 35187, None)
+26/12/21 22:07:25 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 75efb7473cdf, 35187, None)
+26/12/21 22:07:25 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 75efb7473cdf, 35187, None)
+26/12/21 22:07:31 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+2026-12-21T22:07:31.946+00:00 run=9646f6d83014 stream started landing=/opt/kloudkart/checkpoints/rehearse1/landing checkpoint=/opt/kloudkart/checkpoints/rehearse1/shopper_stream trigger=5 seconds
+26/12/21 22:07:37 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+2026-12-21T22:07:47.440+00:00 run=9646f6d83014 batch=0 files=10 read=851 inserted=844 ignored=5 quarantined=2 minutes=23 took=12.19s committed
+26/12/21 22:07:48 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 15829 milliseconds
+2026-12-21T22:07:52.283+00:00 run=9646f6d83014 batch=1 files=10 read=771 inserted=764 ignored=1 quarantined=6 minutes=24 took=3.32s committed
+2026-12-21T22:07:56.233+00:00 run=9646f6d83014 batch=2 files=10 read=805 inserted=785 ignored=16 quarantined=4 minutes=17 took=2.89s committed
+2026-12-21T22:07:59.588+00:00 run=9646f6d83014 FAULT INJECTED: exiting before_commit batch=3 (rehearsal)
+26/12/21 22:07:59 ERROR MicroBatchExecution: Query [id = 926f73f5-9bea-4e38-9059-c8173363e38c, runId = e5a81242-b044-4404-b1c2-31cb3b192d08] terminated with error
+org.apache.spark.sql.execution.streaming.sources.ForeachBatchUserFuncException: [FOREACH_BATCH_USER_FUNCTION_ERROR] An error occurred in the user provided function in foreach batch sink. Reason: Error while sending a command. SQLSTATE: 39000
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:60)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.addBatch(ForeachBatchSink.scala:49)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$19(MicroBatchExecution.scala:1079)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:177)
+	at org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:285)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:139)
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+	at org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)
+	at org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)
+	at org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:139)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:308)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:92)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:250)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runBatch$18(MicroBatchExecution.scala:1070)
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runBatch(MicroBatchExecution.scala:1070)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$executeOneBatch$2(MicroBatchExecution.scala:516)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.execution.streaming.runtime.ProgressContext.reportTimeTaken(ProgressReporter.scala:200)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.executeOneBatch(MicroBatchExecution.scala:481)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.$anonfun$runActivatedStream$1$adapted(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch(TriggerExecutor.scala:40)
+	at org.apache.spark.sql.execution.streaming.runtime.TriggerExecutor.runOneBatch$(TriggerExecutor.scala:38)
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.runOneBatch(TriggerExecutor.scala:71)
+	at org.apache.spark.sql.execution.streaming.runtime.ProcessingTimeExecutor.execute(TriggerExecutor.scala:83)
+	at org.apache.spark.sql.execution.streaming.runtime.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:461)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:347)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution.org$apache$spark$sql$execution$streaming$runtime$StreamExecution$$runStream(StreamExecution.scala:307)
+	at org.apache.spark.sql.execution.streaming.runtime.StreamExecution$$anon$1.run(StreamExecution.scala:230)
+Caused by: py4j.Py4JException: Error while sending a command.
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:397)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:356)
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:106)
+	at jdk.proxy3/jdk.proxy3.$Proxy42.call(Unknown Source)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:87)
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.callBatchWriter(ForeachBatchSink.scala:56)
+	... 34 more
+Caused by: py4j.Py4JNetworkException: Error while sending a command: c
+p0
+call
+ro1473
+L3
+e
+
+	at py4j.ClientServerConnection.sendCommand(ClientServerConnection.java:255)
+	at py4j.CallbackClient.sendCommand(CallbackClient.java:384)
+	... 40 more
+Caused by: py4j.Py4JException: Received empty command
+	at py4j.ClientServerConnection.sendCommand(ClientServerConnection.java:238)
+	... 41 more

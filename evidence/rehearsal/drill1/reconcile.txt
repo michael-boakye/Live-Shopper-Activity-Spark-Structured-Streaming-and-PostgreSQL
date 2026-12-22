@@ -1,0 +1,11 @@
+PASS  files in manifest == files in landing folder  [160 vs 160]
+PASS  rows in landing folder == rows in manifest  [12607 vs 12607]
+PASS  every feed event_id is in raw or quarantine; none invented  [12472 ids in feed; missing from tables 0, not in feed 0]
+PASS  rows read >= rows in feed (re-reads of a replayed batch are fine)  [read 12607, feed 12607, re-read 0]
+PASS  read == inserted + ignored + quarantined (every batch)  [12607 = 12446 + 90 + 71; bad batches 0]
+PASS  raw_events rows == sum inserted  [12446 vs 12446]
+PASS  quarantine rows == sum quarantined  [71 vs 71]
+PASS  scoreboard events == raw_events rows  [12446 vs 12446]
+PASS  scoreboard revenue == raw purchase revenue  [827902.50 vs 827902.50]
+batches=80 files_in_ledger=160
+latency per batch (oldest file in batch -> committed): n=80 p50=5.6s p95=8.4s worst=81.8s batches_over_30s=2

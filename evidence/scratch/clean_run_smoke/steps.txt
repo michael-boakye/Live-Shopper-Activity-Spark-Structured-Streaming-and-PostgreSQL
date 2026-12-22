@@ -1,0 +1,23 @@
+07:52:40 1. docker compose down -v (deletes the database and both volumes)
+07:52:44 2. docker compose --profile alerts up -d --build
+07:52:56    limits: cpus=2000000000 mem=4294967296 (2000000000 = 2 CPUs, 4294967296 = 4 GiB)
+07:52:56    tables before the job starts: 0
+07:52:56 3. start the job (the runbook's command)
+07:53:11    tables after the job started: ingest_batches, quarantine_events, raw_events, scoreboard, v_batch_latency, v_conversion_live, v_event_id_collisions
+07:53:11 4. live feed: the generator inside the Spark container, cohort_1, 2 minutes
+07:55:12    feed written: 40 files, 3219 rows
+07:55:12    job caught up: 40 files in the ledger
+07:55:13 5. reconcile every row (feed copied out of the volume, against the generator's manifest)
+07:55:18    landed-to-queryable (batches after the first 45 s): n=16 p50=5.8s p95=7.0s worst=7.1s over 30 s: 0
+07:55:19    worst batch including the cold start: 17.7s
+07:55:19 6. late events and the late-data limit
+07:55:19    kept in their own minute: 16 rows more than 30 min late (worst 30 h); set aside as too_late: 0
+07:55:20    quarantined, by reason: short_row: 9; bad_event_time: 4; purchase_bad_price: 1
+07:55:20 7. replay an afternoon (the generator's --replay) and check nothing moved
+07:55:34    raw, quarantine and scoreboard fingerprints identical after the replay: True
+07:55:39 8. the alert stayed quiet on a healthy run (including the first minute of a new stack)
+07:55:39    messages in the mail catcher: 0 (0 expected: no false alarm)
+07:55:39 9. tests
+07:55:43    host tests: OK (skipped=2)
+07:56:16    Spark tests: Ran 11 tests in 22.752s / OK / Ran 8 tests in 0.022s / OK
+07:56:16 10. final status

@@ -1,0 +1,23 @@
+test_every_spelling_maps_to_a_type (__main__.SparkParser) ... ok
+test_every_time_format_is_the_same_instant (__main__.SparkParser) ... ok
+test_header_and_blank_lines_are_not_data (__main__.SparkParser) ... ok
+test_impossible_times_are_set_aside (__main__.SparkParser) ... ok
+test_late_data_limit (__main__.SparkParser) ... ok
+test_parity_with_the_plain_python_rules (__main__.SparkParser)
+test_prices (__main__.SparkParser) ... ok
+test_quantities (__main__.SparkParser) ... ok
+test_shape (__main__.SparkParser) ... ok
+test_spelling_does_not_change_the_hash_but_content_does (__main__.SparkParser) ... ok
+test_unknown_type_and_category_are_set_aside (__main__.SparkParser) ... ok
+Ran 11 tests in 22.752s
+OK
+test_defaults (__main__.SettingsFromEnvironment) ... ok
+test_overrides (__main__.SettingsFromEnvironment) ... ok
+test_a_batch_of_only_bad_rows_does_not_touch_the_scoreboard (__main__.Store) ... ok
+test_one_transaction_writes_raw_then_quarantine_then_scoreboard_then_ledger (__main__.Store) ... ok
+test_rows_the_database_already_had_are_recorded_as_ignored_in_the_ledger (__main__.Store) ... ok
+test_scoreboard_gets_every_minute_the_batch_touched_including_late_ones (__main__.Store) ... ok
+test_the_fault_injection_exits_with_the_kill_status_at_the_chosen_batch (__main__.Store) ... 2026-12-22T07:56:16.538+00:00 run=run-test FAULT INJECTED: exiting before_commit batch=5 (rehearsal)
+test_the_fault_injection_is_off_unless_asked_for (__main__.Store) ... ok
+Ran 8 tests in 0.022s
+OK

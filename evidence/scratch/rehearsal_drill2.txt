@@ -1,0 +1,41 @@
+SELF-RUN REHEARSAL, NOT AN INSTRUCTOR DRILL. Invented change: add unique shoppers per minute to the scoreboard. Scratch db kloudkart_rehearse2, scratch SQL copy. 2026-12-21T22:12:50Z
+## step 1: stop the job (runbook section 6.1)
+job         : NOT RUNNING
+checkpoint  : planned batch 5, finished batch 5  -> nothing pending
+## step 2: before snapshot
+raw_events 4668 6c613dddb0bef84486a290cc20d06e8b
+quarantine_events 24 d1ca214b21042adaf9b0550a48fc0406
+scoreboard 105 c5b52bbf4b6bf1f72d0432054f695918
+ingest_batches 7 -
+## step 3: make the change (scratch copy of sql/)
+## step 4: rebuild history from raw (runbook 6.4)
+scoreboard rows: 105 before, 105 after; events counted 4668 vs raw_events 4668: MATCH
+## step 7a: raw + quarantine fingerprints after the rebuild must equal the before snapshot
+IDENTICAL  raw_events 4668 6c613dddb0bef84486a290cc20d06e8b
+IDENTICAL  quarantine_events 24 d1ca214b21042adaf9b0550a48fc0406
+## step 5/6: keep the checkpoint, start the job; then 20 NEW files arrive
+2026-12-21T22:13:53.715+00:00 run=5a5048f4a3f0 batch=6 files=4 read=344 inserted=344 ignored=0 quarantined=0 minutes=11 took=14.37s committed
+2026-12-21T22:14:01.526+00:00 run=5a5048f4a3f0 batch=7 files=10 read=736 inserted=726 ignored=5 quarantined=5 minutes=21 took=4.38s committed
+## step 7b: reconcile the whole feed (80 files, no manifest) and check the new column against raw
+PASS  every feed event_id is in raw or quarantine; none invented  [4680 ids in feed; missing from tables 0, not in feed 0]
+PASS  rows read >= rows in feed (re-reads of a replayed batch are fine)  [read 7132, feed 6340, re-read 792]
+PASS  read == inserted + ignored + quarantined (every batch)  [7132 = 6276 + 825 + 31; bad batches 0]
+PASS  raw_events rows == sum inserted  [6276 vs 6276]
+PASS  quarantine rows == sum quarantined  [31 vs 31]
+PASS  scoreboard events == raw_events rows  [6276 vs 6276]
+PASS  scoreboard revenue == raw purchase revenue  [392389.92 vs 392389.92]
+batches=10 files_in_ledger=90
+minutes where unique_sessions differs from a direct recount of raw_events: 0
+scoreboard rows with the new column populated: 138
+
+=== runbook section 7: checkpoint moved aside (not deleted), job restarted ===
+colliding ids kept as separate versions (same-cohort scratch files): 1608
+2026-12-21T22:15:36.738+00:00 run=7d69058bdc75 batch=0 files=40 read=3219 inserted=0 ignored=3219 quarantined=0 minutes=39 took=13.65s committed
+2026-12-21T22:15:43.811+00:00 run=7d69058bdc75 batch=1 files=40 read=3121 inserted=0 ignored=3121 quarantined=0 minutes=43 took=4.46s committed
+IDENTICAL  raw_events 6276 dd8cc374ff9fb071e4193e1c7fda7eff
+IDENTICAL  quarantine_events 31 9bee3eff35c3394796b67d566426a4ef
+IDENTICAL  scoreboard 138 90439d662224a14f99a4eb5afda40eb4
+PASS  every feed event_id is in raw or quarantine; none invented  [4680 ids in feed; missing from tables 0, not in feed 0]
+PASS  rows read >= rows in feed (re-reads of a replayed batch are fine)  [read 13472, feed 6340, re-read 7132]
+PASS  scoreboard events == raw_events rows  [6276 vs 6276]
+PASS  scoreboard revenue == raw purchase revenue  [392389.92 vs 392389.92]

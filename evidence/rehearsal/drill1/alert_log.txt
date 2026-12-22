@@ -1,0 +1,2 @@
+2026-12-22 08:31:38 UTC freshness_alert FIRE: lag=36s the job has not been heard from for 36s (no heartbeat): it is probably not running
+2026-12-22 08:33:08 UTC freshness_alert CLEAR: lag=6s the slowest of 2 batch(es) committed since the last check took 6s from landing to queryable

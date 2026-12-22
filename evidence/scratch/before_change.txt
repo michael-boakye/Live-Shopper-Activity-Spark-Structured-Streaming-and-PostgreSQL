@@ -1,0 +1,4 @@
+raw_events 4668 6c613dddb0bef84486a290cc20d06e8b
+quarantine_events 24 d1ca214b21042adaf9b0550a48fc0406
+scoreboard 105 c5b52bbf4b6bf1f72d0432054f695918
+ingest_batches 7 -

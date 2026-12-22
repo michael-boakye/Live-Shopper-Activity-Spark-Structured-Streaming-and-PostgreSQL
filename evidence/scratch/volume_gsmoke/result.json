@@ -1,0 +1,32 @@
+{
+  "tag": "gsmoke",
+  "phases": [
+    "0:1"
+  ],
+  "files_written": 20,
+  "rows_written": 1622,
+  "drained": true,
+  "seconds_to_drain": 3.6,
+  "steady": {
+    "batches": 4,
+    "p50_s": 4.9,
+    "p95_s": 6.2,
+    "worst_s": 6.4,
+    "over_30s": 0
+  },
+  "by_files_in_folder": [
+    {
+      "files_already_landed": "1-100",
+      "batches": 4,
+      "mean_s": 5.2,
+      "p95_s": 6.2,
+      "worst_s": 6.4
+    }
+  ],
+  "spark_limit": "2 CPUs / 4 GiB (docker run --cpus 2 --memory 4g), landing and checkpoint on named volumes",
+  "volumes": [
+    "kk_gsmoke_landing",
+    "kk_gsmoke_ckpt"
+  ],
+  "database": "kloudkart_gsmoke"
+}

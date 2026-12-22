@@ -1,0 +1,44 @@
+08:28:25 SELF-RUN REHEARSAL by the author. Not an instructor drill. Real stack, live feed, real kill -9.
+08:28:26 setup: wipe stack and volumes, rebuild, start the job
+08:29:14 job started: job         : running (pid 67)
+08:29:15 feed started: generator, cohort_1, 8 minutes, inside the Spark container
+08:30:57 status: checkpoint  : planned batch 17, finished batch 16  -> batch 17 IN FLIGHT for 2s freshness   : newest file events_000035_20261222T083054.csv landed 2s ago; last commit -0s ago; 34 files in folder 
+2026-12-22T08:30:51.745+00:00 run=c14e6336d196 batch=16 files=2 read=206 inserted=206 ignored=0 quarantined=0 minutes=13 took=1.58s committed
+2026-12-22T08:30:57.360+00:00 run=c14e6336d196 batch=17 files=2 read=145 inserted=144 ignored=0 quarantined=1 minutes=4 took=2.20s committed
+08:31:05 KILL -9 sent to the job: 08:31:05.187 planned=19 finished=18
+08:31:40 ALERT EMAIL received: 1 | [KloudKart] ALERT STALE: shopper data is 36s behind (promise: 30s)
+08:31:42 status.py: job         : NOT RUNNING checkpoint  : planned batch 19, finished batch 18  -> batch 19 IN FLIGHT for 36s 
+08:31:51 runbook step 1: confirmed NOT RUNNING, batch 19 in flight; last committed line: 2026-12-22T08:31:01.777+tch=18 files=1 read=71 inserted=71 ignored=0 quarantined=0 minutes=2 to
+08:31:52 runbook step 2: log copied to evidence/rehearsal/drill1/job_before_restart.log; nothing deleted
+08:31:53 runbook step 3: files in flight in batch 19 = 0
+08:31:54 database mid-incident: ledger has batch 19? 0 (0 = rolled back); raw_events 2814
+08:31:55 runbook step 4: restarted with the section 2 start command
+08:32:25 runbook step 5: batch 19 after the restart:
+2026-12-22T08:31:59.652+00:00 run=07563c905c6f schema ready
+2026-12-22T08:32:08.228+00:00 run=07563c905c6f stream started landing=/opt/kloudkart/landing checkpoint=/opt/kloudkart/checkpoints/shopper_stream trigger=5 seconds
+2026-12-22T08:32:22.443+00:00 run=07563c905c6f batch=19 files=2 read=141 inserted=141 ignored=0 quarantined=0 minutes=7 took=11.87s committed
+08:32:53 status: job         : running (pid 2008) checkpoint  : planned batch 26, finished batch 26  -> nothing pending freshness   : newest file events_000074_20261222T083251.csv landed 1s ago; last commit 1s ago; 73 files in folder 
+1 ['[KloudKart] ALERT STALE: shopper data is 36s behind (promise: 30s)']
+08:37:17 feed finished (generator exited)
+08:37:50 status: job         : running (pid 2008) checkpoint  : planned batch 79, finished batch 79  -> nothing pending freshness   : newest file events_000161_20261222T083713.csv landed 36s ago; last commit 33s ago; 160 files in folder 
+08:37:51 alert mails: 2 ['[KloudKart] RESOLVED: shopper data is fresh again (incident lasted 90s)', '[KloudKart] ALERT STALE: shopper data is 36s behind (promise: 30s)']
+PASS  files in manifest == files in landing folder  [160 vs 160]
+PASS  rows in landing folder == rows in manifest  [12607 vs 12607]
+PASS  every feed event_id is in raw or quarantine; none invented  [12472 ids in feed; missing from tables 0, not in feed 0]
+PASS  rows read >= rows in feed (re-reads of a replayed batch are fine)  [read 12607, feed 12607, re-read 0]
+PASS  read == inserted + ignored + quarantined (every batch)  [12607 = 12446 + 90 + 71; bad batches 0]
+PASS  raw_events rows == sum inserted  [12446 vs 12446]
+PASS  quarantine rows == sum quarantined  [71 vs 71]
+PASS  scoreboard events == raw_events rows  [12446 vs 12446]
+PASS  scoreboard revenue == raw purchase revenue  [827902.50 vs 827902.50]
+batches=80 files_in_ledger=160
+latency per batch (oldest file in batch -> committed): n=80 p50=5.6s p95=8.4s worst=81.8s batches_over_30s=2
+batches around the incident: batch | files | rows read | inserted | ignored | quarantined | committed_at | landed-to-queryable s
+17|2|145|144|0|1|08:30:57|5.6
+18|1|71|71|0|0|08:31:01|4.0
+19|2|141|141|0|0|08:32:22|81.7
+20|26|2012|1996|4|12|08:32:28|81.8
+21|2|231|227|3|1|08:32:31|6.6
+duplicates in raw_events by (event_id,row_hash): 0
+batch ids present in the ledger more than once: 0
+worst landed-to-queryable over the whole run (s): 81.8

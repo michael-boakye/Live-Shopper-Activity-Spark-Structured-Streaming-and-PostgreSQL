@@ -1,0 +1,49 @@
+test_every_spelling_maps_to_three_types (test_baseline_poller.EventTypes.test_every_spelling_maps_to_three_types) ... ok
+test_unknown_type_is_set_aside_not_dropped (test_baseline_poller.EventTypes.test_unknown_type_is_set_aside_not_dropped) ... ok
+test_exactly_at_the_limit_is_kept (test_baseline_poller.LateData.test_exactly_at_the_limit_is_kept) ... ok
+test_late_within_the_limit_is_kept (test_baseline_poller.LateData.test_late_within_the_limit_is_kept) ... ok
+test_older_than_the_limit_is_set_aside_with_the_reason (test_baseline_poller.LateData.test_older_than_the_limit_is_set_aside_with_the_reason) ... ok
+test_a_purchase_with_no_usable_price_is_set_aside (test_baseline_poller.Prices.test_a_purchase_with_no_usable_price_is_set_aside) ... ok
+test_a_view_with_no_price_is_still_a_view (test_baseline_poller.Prices.test_a_view_with_no_price_is_still_a_view) ... ok
+test_pesewas_become_cedis (test_baseline_poller.Prices.test_pesewas_become_cedis) ... ok
+test_purchase_needs_a_known_currency (test_baseline_poller.Prices.test_purchase_needs_a_known_currency) ... ok
+test_text_prices_are_cleaned (test_baseline_poller.Prices.test_text_prices_are_cleaned) ... ok
+test_non_purchase_quantity_is_kept_as_received (test_baseline_poller.Quantities.test_non_purchase_quantity_is_kept_as_received) ... ok
+test_purchase_quantity_must_be_positive (test_baseline_poller.Quantities.test_purchase_quantity_must_be_positive) ... ok
+test_an_extra_thirteenth_column_is_ignored (test_baseline_poller.Shape.test_an_extra_thirteenth_column_is_ignored) ... ok
+test_category_and_city_are_tidied (test_baseline_poller.Shape.test_category_and_city_are_tidied) ... ok
+test_different_content_on_the_same_id_gets_a_different_hash (test_baseline_poller.Shape.test_different_content_on_the_same_id_gets_a_different_hash) ... ok
+test_short_rows_are_set_aside (test_baseline_poller.Shape.test_short_rows_are_set_aside) ... ok
+test_spelling_does_not_change_the_row_hash (test_baseline_poller.Shape.test_spelling_does_not_change_the_row_hash) ... ok
+test_day_first_format (test_baseline_poller.Times.test_day_first_format) ... ok
+test_every_format_is_read_as_the_same_instant (test_baseline_poller.Times.test_every_format_is_read_as_the_same_instant) ... ok
+test_impossible_times_are_set_aside (test_baseline_poller.Times.test_impossible_times_are_set_aside) ... ok
+test_a_small_dip_is_not_flagged (test_conversion_view.ConversionWatch.test_a_small_dip_is_not_flagged) ... ok
+test_a_steady_category_is_quiet (test_conversion_view.ConversionWatch.test_a_steady_category_is_quiet) ... ok
+test_the_collapsing_category_is_flagged (test_conversion_view.ConversionWatch.test_the_collapsing_category_is_flagged) ... ok
+test_the_ratio_is_purchases_per_100_carts (test_conversion_view.ConversionWatch.test_the_ratio_is_purchases_per_100_carts) ... ok
+test_too_few_carts_is_never_flagged (test_conversion_view.ConversionWatch.test_too_few_carts_is_never_flagged) ... ok
+test_a_batch_stuck_in_flight_counts (test_freshness_alert.Measure.test_a_batch_stuck_in_flight_counts) ... ok
+test_a_file_older_than_the_last_commit_is_not_waiting (test_freshness_alert.Measure.test_a_file_older_than_the_last_commit_is_not_waiting) ... ok
+test_a_system_that_never_ran_the_job_is_not_a_breach_when_nothing_waits (test_freshness_alert.Measure.test_a_system_that_never_ran_the_job_is_not_a_breach_when_nothing_waits) ... ok
+test_an_unreadable_landing_folder_is_reported_not_hidden (test_freshness_alert.Measure.test_an_unreadable_landing_folder_is_reported_not_hidden) ... ok
+test_files_waiting_for_a_job_that_never_started_are_still_reported (test_freshness_alert.Measure.test_files_waiting_for_a_job_that_never_started_are_still_reported) ... ok
+test_the_slowest_recent_batch_counts (test_freshness_alert.Measure.test_the_slowest_recent_batch_counts) ... ok
+test_clear_email_reports_duration_and_worst_delay (test_freshness_alert.Messages.test_clear_email_reports_duration_and_worst_delay) ... ok
+test_fire_email_names_who_acts_and_the_first_step (test_freshness_alert.Messages.test_fire_email_names_who_acts_and_the_first_step) ... ok
+test_the_password_is_only_read_from_the_environment (test_freshness_alert.Messages.test_the_password_is_only_read_from_the_environment) ... ok
+test_defaults_and_overrides (test_freshness_alert.SettingsFromEnvironment.test_defaults_and_overrides) ... ok
+test_a_dip_does_not_clear_it (test_freshness_alert.StateMachine.test_a_dip_does_not_clear_it) ... ok
+test_clears_only_after_three_clean_checks (test_freshness_alert.StateMachine.test_clears_only_after_three_clean_checks) ... ok
+test_fires_once_on_first_breach (test_freshness_alert.StateMachine.test_fires_once_on_first_breach) ... ok
+test_flash_sale_hovering_around_the_limit_sends_one_email (test_freshness_alert.StateMachine.test_flash_sale_hovering_around_the_limit_sends_one_email) ... ok
+test_new_incident_after_clear_fires_again (test_freshness_alert.StateMachine.test_new_incident_after_clear_fires_again) ... ok
+test_quiet_when_fresh (test_freshness_alert.StateMachine.test_quiet_when_fresh) ... ok
+test_reminder_only_after_the_reminder_interval (test_freshness_alert.StateMachine.test_reminder_only_after_the_reminder_interval) ... ok
+test_shopper_parse (unittest.loader.ModuleSkipped.test_shopper_parse) ... skipped 'needs Spark: run this file inside the container (see the module docstring)'
+test_stream_events (unittest.loader.ModuleSkipped.test_stream_events) ... skipped 'needs Spark: run this file inside the container (see the module docstring)'
+
+----------------------------------------------------------------------
+Ran 44 tests in 2.465s
+
+OK (skipped=2)

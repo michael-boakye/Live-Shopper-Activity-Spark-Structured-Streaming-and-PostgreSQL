@@ -1,0 +1,29 @@
+cohort   : cohort_1
+landing  : <project folder>\checkpoints\ld\99\l
+duration : 1 min, a batch every 3s
+Ctrl-C to stop.
+
+  events_000002_20261221T224648.csv  (106 rows)
+  events_000003_20261221T224651.csv  (95 rows)
+  events_000004_20261221T224654.csv  (62 rows)
+  events_000005_20261221T224657.csv  (81 rows)
+  events_000006_20261221T224700.csv  (70 rows)
+  events_000007_20261221T224703.csv  (87 rows)
+  events_000008_20261221T224706.csv  (53 rows)
+  events_000009_20261221T224709.csv  (83 rows)
+  events_000010_20261221T224712.csv  (112 rows)
+  events_000011_20261221T224715.csv  (102 rows)
+  events_000012_20261221T224718.csv  (40 rows)
+  events_000013_20261221T224721.csv  (46 rows)
+  events_000014_20261221T224724.csv  (47 rows)
+  events_000015_20261221T224727.csv  (96 rows)
+  events_000016_20261221T224730.csv  (112 rows)
+  events_000017_20261221T224733.csv  (104 rows)
+  events_000018_20261221T224736.csv  (118 rows)
+  events_000019_20261221T224739.csv  (66 rows)
+  events_000020_20261221T224742.csv  (40 rows)
+  events_000021_20261221T224745.csv  (102 rows)
+
+20 file(s), 1622 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+truth manifest -> evidence\production\load\truth_99.json

@@ -1,0 +1,155 @@
+{
+  "files": 60,
+  "rows_total": 4718,
+  "bad_file_names": [],
+  "seq_min": 2,
+  "seq_max": 61,
+  "seq_gaps": [],
+  "seq_duplicates": [],
+  "file_shapes": {
+    "header": 58,
+    "no header": 2
+  },
+  "columns_per_row": {
+    "12": 4708,
+    "9": 2,
+    "11": 1,
+    "7": 2,
+    "5": 2,
+    "8": 1,
+    "6": 1,
+    "4": 1
+  },
+  "files_with_bom": [],
+  "files_with_crlf_count": 60,
+  "blank_lines_in": [],
+  "blank_fields": {
+    "customer_id": 2012,
+    "session_id": 32,
+    "product_id": 25,
+    "currency": 9,
+    "device": 9,
+    "city": 10,
+    "quantity": 6,
+    "unit_price": 13,
+    "event_time": 2,
+    "category": 3,
+    "event_type": 4
+  },
+  "event_id_distinct": 4680,
+  "event_id_blank": 0,
+  "event_id_duplicated": 37,
+  "duplicate_rows_extra": 38,
+  "duplicates_within_one_file": 25,
+  "duplicates_across_files": 12,
+  "timestamp_shapes": {
+    "space": 3762,
+    "epoch": 253,
+    "iso_offset": 618,
+    "other": 83,
+    "blank": 2
+  },
+  "quantity_values": {
+    "1": 4497,
+    "2": 118,
+    "3": 54,
+    "5": 12,
+    "-1": 11,
+    "-2": 11,
+    "0": 9,
+    "": 6
+  },
+  "vocab": {
+    "category": {
+      "Phones and Accessories": 1513,
+      "Appliances": 1087,
+      "Fashion": 1049,
+      "Groceries": 1040,
+      "fashion": 9,
+      "phones & accessories": 8,
+      "PHONES AND ACCESSORIES": 4,
+      "Phones and accessories": 3,
+      "": 3,
+      "Groceries ": 2
+    },
+    "event_type": {
+      "view": 2014,
+      "product_view": 685,
+      "View": 663,
+      "PAGE_VIEW": 637,
+      "add_to_cart": 354,
+      "cart_add": 126,
+      "AddToCart": 107,
+      "purchase": 64,
+      "PURCHASE": 23,
+      "checkout": 21,
+      "Purchase": 20,
+      "": 4
+    },
+    "currency": {
+      "GHS": 4658,
+      "GHp": 51,
+      "": 9
+    },
+    "device": {
+      "android": 2347,
+      "ios": 802,
+      "mobile_web": 790,
+      "desktop": 770,
+      "": 9
+    },
+    "city": {
+      "Accra": 889,
+      "Cape Coast": 545,
+      "Tema": 501,
+      "Ho": 501,
+      "Takoradi": 483,
+      "Kumasi": 456,
+      "Lagos": 456,
+      "Tamale": 443,
+      "Sunyani": 430,
+      "": 10,
+      "Tema, Greater Accra": 2,
+      "Accra, Greater Accra": 1,
+      "Sunyani, Greater Accra": 1
+    }
+  },
+  "unit_price_unparseable": [
+    "1,240.00",
+    "N/A",
+    "1,240.00",
+    "GHS 240.00",
+    "null",
+    "null",
+    "1,240.00",
+    "N/A",
+    "",
+    "1,240.00",
+    "",
+    "",
+    "null",
+    "",
+    ""
+  ],
+  "rows_per_file_min_max": [
+    40,
+    120
+  ],
+  "unit_price_min_max": [
+    42.09,
+    608335.0
+  ],
+  "unit_price_nonpositive": 0,
+  "truth_comparison": {
+    "truth_files": 60,
+    "truth_rows_sum": 4718,
+    "in_truth_not_landing": [],
+    "in_landing_not_truth": [],
+    "truth_keys_per_file": [
+      "extra_column",
+      "file",
+      "header",
+      "rows"
+    ]
+  }
+}

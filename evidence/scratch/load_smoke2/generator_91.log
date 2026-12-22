@@ -1,0 +1,29 @@
+cohort   : cohort_1
+landing  : /tmp/ldc/91/l
+duration : 1 min, a batch every 3s
+Ctrl-C to stop.
+
+  events_000002_20261222T025035.csv  (106 rows)
+  events_000003_20261222T025038.csv  (95 rows)
+  events_000004_20261222T025041.csv  (62 rows)
+  events_000005_20261222T025044.csv  (81 rows)
+  events_000006_20261222T025047.csv  (70 rows)
+  events_000007_20261222T025050.csv  (87 rows)
+  events_000008_20261222T025053.csv  (53 rows)
+  events_000009_20261222T025056.csv  (83 rows)
+  events_000010_20261222T025059.csv  (112 rows)
+  events_000011_20261222T025102.csv  (102 rows)
+  events_000012_20261222T025105.csv  (40 rows)
+  events_000013_20261222T025108.csv  (46 rows)
+  events_000014_20261222T025111.csv  (47 rows)
+  events_000015_20261222T025114.csv  (96 rows)
+  events_000016_20261222T025117.csv  (112 rows)
+  events_000017_20261222T025120.csv  (104 rows)
+  events_000018_20261222T025123.csv  (118 rows)
+  events_000019_20261222T025126.csv  (66 rows)
+  events_000020_20261222T025129.csv  (40 rows)
+  events_000021_20261222T025132.csv  (102 rows)
+
+20 file(s), 1622 row(s) written.
+Row counts are per file as written. What reaches your tables is your problem to account for.
+truth manifest -> /tmp/ldc/91/truth.json

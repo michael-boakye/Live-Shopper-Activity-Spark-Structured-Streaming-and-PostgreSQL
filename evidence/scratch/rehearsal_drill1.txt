@@ -1,0 +1,87 @@
+SELF-RUN REHEARSAL, NOT AN INSTRUCTOR DRILL. Scratch database kloudkart_rehearse1, scratch feed = copy of the 60 development files. 2026-12-21T22:07:14Z
+## stop production job (runbook section 2)
+job         : NOT RUNNING
+## start scratch job with fault: exit before commit at batch>=3
+2026-12-21T22:07:23.729+00:00 run=9646f6d83014 schema ready
+2026-12-21T22:07:31.946+00:00 run=9646f6d83014 stream started landing=/opt/kloudkart/checkpoints/rehearse1/landing checkpoint=/opt/kloudkart/checkpoints/rehearse1/shopper_stream trigger
+2026-12-21T22:07:47.440+00:00 run=9646f6d83014 batch=0 files=10 read=851 inserted=844 ignored=5 quarantined=2 minutes=23 took=12.19s committed
+2026-12-21T22:07:52.283+00:00 run=9646f6d83014 batch=1 files=10 read=771 inserted=764 ignored=1 quarantined=6 minutes=24 took=3.32s committed
+2026-12-21T22:07:56.233+00:00 run=9646f6d83014 batch=2 files=10 read=805 inserted=785 ignored=16 quarantined=4 minutes=17 took=2.89s committed
+2026-12-21T22:07:59.588+00:00 run=9646f6d83014 FAULT INJECTED: exiting before_commit batch=3 (rehearsal)
+## runbook step 1: status after the kill
+job         : NOT RUNNING
+checkpoint  : planned batch 3, finished batch 2  -> batch 3 IN FLIGHT
+batches in ledger: 3
+VERDICT: DOWN
+## step 2: keep the evidence
+log copied (113 lines)
+## step 3: files in flight (batch 3)
+files listed in sources/0/3: 9
+{"path":"file:///opt/kloudkart/checkpoints/rehearse1/landing/events_000032_20261221T210315.csv","timestamp":17
+{"path":"file:///opt/kloudkart/checkpoints/rehearse1/landing/events_000033_20261221T210318.csv","timestamp":17
+## database state mid-incident (batch 3 should be absent, rolled back)
+ledger batches 3 2
+raw_events 2393 0
+runbook step 3 as written (Get-Content): files in flight in batch 3 = 10
+## step 4: restart with the start command (same checkpoint, no fault)
+## step 5: the log after the restart
+2026-12-21T22:07:56.233+00:00 run=9646f6d83014 batch=2 files=10 read=805 inserted=785 ignored=16 quarantined=4 minutes=17 took=2.89s committed
+2026-12-21T22:07:59.588+00:00 run=9646f6d83014 FAULT INJECTED: exiting before_commit batch=3 (rehearsal)
+2026-12-21T22:08:21.845+00:00 run=0d600311b514 schema ready
+2026-12-21T22:08:30.193+00:00 run=0d600311b514 stream started landing=/opt/kloudkart/checkpoints/rehearse1/landing checkpoint=/opt/kloudkart/checkpoints/rehearse1/shopper_stream trigger
+2026-12-21T22:08:44.870+00:00 run=0d600311b514 batch=3 files=10 read=792 inserted=790 ignored=0 quarantined=2 minutes=21 took=10.93s committed
+2026-12-21T22:08:49.638+00:00 run=0d600311b514 batch=4 files=10 read=773 inserted=766 ignored=0 quarantined=7 minutes=20 took=2.97s committed
+2026-12-21T22:08:53.416+00:00 run=0d600311b514 batch=5 files=10 read=726 inserted=719 ignored=4 quarantined=3 minutes=19 took=2.65s committed
+## step 6: reconcile (against the feed folder, and the generator manifest for the same 60 files)
+PASS  files in manifest == files in landing folder  [60 vs 60]
+PASS  rows in landing folder == rows in manifest  [4718 vs 4718]
+PASS  rows job read == rows in feed  [4718 vs 4718]
+PASS  read == inserted + ignored + quarantined (every batch)  [4718 = 4668 + 26 + 24; bad batches 0]
+PASS  raw_events rows == sum inserted  [4668 vs 4668]
+PASS  quarantine rows == sum quarantined  [24 vs 24]
+PASS  scoreboard events == raw_events rows  [4668 vs 4668]
+PASS  scoreboard revenue == raw purchase revenue  [291416.93 vs 291416.93]
+batches=6 files_in_ledger=60
+latency per batch (oldest file in batch -> committed): n=6 p50=3920.5s p95=3956.9s worst=3963.4s batches_over_30s=6
+profile of the feed folder: rows 4718 files 60
+
+=== CASE 2: killed AFTER the database commit, before Spark recorded it (scratch db kloudkart_rehearse2) ===
+job         : running (pid 17499)
+checkpoint  : planned batch 3, finished batch 2  -> batch 3 IN FLIGHT
+batches in ledger: 4
+ledger has batch 3? 1 (1 = committed in the database although Spark never recorded it)
+2026-12-21T22:10:33.425+00:00 run=35c11b08b46d FAULT INJECTED: exiting after_commit batch=3 (rehearsal)
+2026-12-21T22:11:07.576+00:00 run=a317d2a7f241 batch=3 files=10 read=792 inserted=0 ignored=792 quarantined=0 minutes=21 took=12.83s committed
+2026-12-21T22:11:12.763+00:00 run=a317d2a7f241 batch=4 files=10 read=773 inserted=766 ignored=0 quarantined=7 minutes=20 took=3.37s committed
+2026-12-21T22:11:16.365+00:00 run=a317d2a7f241 batch=5 files=10 read=726 inserted=719 ignored=4 quarantined=3 minutes=19 took=2.53s committed
+PASS  files in manifest == files in landing folder  [60 vs 60]
+PASS  rows in landing folder == rows in manifest  [4718 vs 4718]
+FAIL  rows job read == rows in feed  [5510 vs 4718]
+PASS  read == inserted + ignored + quarantined (every batch)  [5510 = 4668 + 818 + 24; bad batches 0]
+PASS  raw_events rows == sum inserted  [4668 vs 4668]
+PASS  quarantine rows == sum quarantined  [24 vs 24]
+PASS  scoreboard events == raw_events rows  [4668 vs 4668]
+PASS  scoreboard revenue == raw purchase revenue  [291416.93 vs 291416.93]
+batches=7 files_in_ledger=70
+--- rehearsal 1 (reconcile, new feed-level check)
+PASS  files in manifest == files in landing folder  [60 vs 60]
+PASS  rows in landing folder == rows in manifest  [4718 vs 4718]
+PASS  every feed event_id is in raw or quarantine; none invented  [4680 ids in feed; missing from tables 0, not in feed 0]
+PASS  rows read >= rows in feed (re-reads of a replayed batch are fine)  [read 4718, feed 4718, re-read 0]
+PASS  read == inserted + ignored + quarantined (every batch)  [4718 = 4668 + 26 + 24; bad batches 0]
+PASS  raw_events rows == sum inserted  [4668 vs 4668]
+PASS  quarantine rows == sum quarantined  [24 vs 24]
+PASS  scoreboard events == raw_events rows  [4668 vs 4668]
+PASS  scoreboard revenue == raw purchase revenue  [291416.93 vs 291416.93]
+batches=6 files_in_ledger=60
+--- rehearsal 2 (reconcile, new feed-level check)
+PASS  files in manifest == files in landing folder  [60 vs 60]
+PASS  rows in landing folder == rows in manifest  [4718 vs 4718]
+PASS  every feed event_id is in raw or quarantine; none invented  [4680 ids in feed; missing from tables 0, not in feed 0]
+PASS  rows read >= rows in feed (re-reads of a replayed batch are fine)  [read 5510, feed 4718, re-read 792]
+PASS  read == inserted + ignored + quarantined (every batch)  [5510 = 4668 + 818 + 24; bad batches 0]
+PASS  raw_events rows == sum inserted  [4668 vs 4668]
+PASS  quarantine rows == sum quarantined  [24 vs 24]
+PASS  scoreboard events == raw_events rows  [4668 vs 4668]
+PASS  scoreboard revenue == raw purchase revenue  [291416.93 vs 291416.93]
+batches=7 files_in_ledger=70
