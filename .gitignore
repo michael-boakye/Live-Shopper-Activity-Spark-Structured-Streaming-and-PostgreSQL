@@ -1,0 +1,27 @@
+# secrets
+.env
+
+# working notes, not a deliverable
+HANDOFF.md
+
+# course material that was handed in: the brief and the starter bundle (the README names the zip)
+*.docx
+resources Module 05.zip
+
+# editor and operating-system leftovers
+.vscode/
+~$*
+.DS_Store
+Thumbs.db
+
+# generator output and Spark state are runtime, not source
+landing/
+landing_prod/
+checkpoints/
+__pycache__/
+*.pyc
+*.partial
+
+# logs are ignored, except the ones kept as evidence that the documents cite
+*.log
+!evidence/**/*.log

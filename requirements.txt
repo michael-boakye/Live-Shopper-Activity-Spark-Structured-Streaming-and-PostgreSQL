@@ -1,0 +1,4 @@
+# Host-side Python dependencies. The scripts and tests use only the standard library, except the
+# optional queue stretch (scripts/publish_folder_to_topic.py, ADR-007), which needs this one package.
+# Inside the containers, psycopg is pinned in spark/Dockerfile.
+kafka-python==3.0.11
