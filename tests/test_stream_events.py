@@ -8,7 +8,7 @@ the job asks PostgreSQL to do, not PostgreSQL itself (the from-scratch run does 
 """
 import importlib.util
 import os
-import sys
+import re
 import tempfile
 import time
 import unittest
@@ -18,17 +18,31 @@ from unittest import mock
 if importlib.util.find_spec("pyspark") is None:
     raise unittest.SkipTest("needs Spark: run this file inside the container (see the module docstring)")
 
-sys.path.insert(0, "/opt/kloudkart/jobs")
+import support
+
+support.add_jobs_to_path()
 import stream_events as se  # noqa: E402
 
 SETTINGS = se.Settings(
-    landing="/landing", checkpoint="/checkpoint", sql_dir=Path("/opt/kloudkart/sql"), trigger="5 seconds",
+    landing="/landing", checkpoint="/checkpoint", sql_dir=support.PROJECT_ROOT / "sql", trigger="5 seconds",
     max_files=200, run_id="run-test", source="folder", kafka_bootstrap="broker:9092", kafka_topic="topic",
     fault_exit_at="", fault_at_batch=0)
 
-# event_id, row_hash, event_time, event_minute, then the other twelve columns the insert needs
-RAW_ROW = ("e-1", "h-1", "2026-12-21T21:02:04.000+00:00", "2026-12-21T21:02:00.000+00:00") + ("x",) * 12
-LATE_ROW = ("e-2", "h-2", "2026-12-21T20:59:10.000+00:00", "2026-12-21T20:59:00.000+00:00") + ("x",) * 12
+# The columns of raw_events in the order the job inserts them. raw_row() gives every column its own
+# value (its name), so a swapped pair of columns in the INSERT or in the select list cannot pass unseen.
+RAW_COLUMNS = ["event_id", "row_hash", "event_time", "event_minute", "session_id", "customer_id", "product_id",
+               "category", "event_type", "quantity", "unit_price_ghs", "currency_original", "device", "city",
+               "source_file", "landed_at"]
+
+
+def raw_row(event_id: str, row_hash: str, event_time: str, event_minute: str) -> tuple:
+    values = {column: f"<{column}>" for column in RAW_COLUMNS}
+    values.update(event_id=event_id, row_hash=row_hash, event_time=event_time, event_minute=event_minute)
+    return tuple(values[column] for column in RAW_COLUMNS)
+
+
+RAW_ROW = raw_row("e-1", "h-1", "2026-12-21T21:02:04.000+00:00", "2026-12-21T21:02:00.000+00:00")
+LATE_ROW = raw_row("e-2", "h-2", "2026-12-21T20:59:10.000+00:00", "2026-12-21T20:59:00.000+00:00")
 BAD_ROW = ("lh-1", "events_000001.csv", "bad,line", "short_row", "2026-12-21T21:05:00.000+00:00")
 
 
@@ -53,6 +67,8 @@ class FakeConnection:
 
     def executemany(self, sql, rows, returning=False):
         self.statements.append(sql.split("INTO")[1].split()[0])
+        self.rows_sent = getattr(self, "rows_sent", {})
+        self.rows_sent[self.statements[-1]] = list(rows)
         self.rowcount = len(rows) if self.inserted is None else self.inserted
 
     def execute(self, sql, params=None):
@@ -94,6 +110,15 @@ class Store(unittest.TestCase):
         self.assertEqual((inserted, quarantined), (1, 1))
         # ledger row: run_id, batch_id, files, rows_read, inserted, ignored, quarantined, oldest_landed_at
         self.assertEqual(connection.ledger_params[:7], ("run-test", 7, 1, 3, 1, 1, 1))
+
+    def test_the_insert_lists_the_columns_in_the_order_the_rows_are_built(self):
+        listed = re.search(r"INSERT INTO raw_events \((.*?)\)\s*VALUES", se.INSERT_RAW, re.S).group(1)
+        self.assertEqual([name.strip() for name in listed.split(",")], RAW_COLUMNS)
+        self.assertEqual(se.INSERT_RAW.count("%s"), len(RAW_COLUMNS))
+
+    def test_the_rows_reach_the_database_unchanged_and_in_column_order(self):
+        _, connection = self.store(collected([RAW_ROW]))
+        self.assertEqual(connection.rows_sent["raw_events"], [RAW_ROW])
 
     def test_the_fault_injection_is_off_unless_asked_for(self):
         with mock.patch.object(os, "_exit") as exit_now:
